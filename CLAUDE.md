@@ -259,9 +259,9 @@ self.phoneme_extractor = PhonemeExtractorONNX()
 ### Styling Conventions
 - **UI Framework**: shadcn/ui + Radix primitives
 - **CSS**: Tailwind CSS v4 with oklch color space
-- **Color System**: CSS variables in `src/index.css` (see `STYLE_GUIDELINES.md`)
+- **Color System**: CSS variables in `src/index.css`. What each one means and where it goes is in `DESIGN.md` at the repo root.
 - **Theme Support**: Light/dark mode via ThemeContext
-- **Patterns**: Gradient backgrounds, pastel colors, rounded corners (2xl/3xl), hover effects with scale/shadow
+- **Patterns**: `DESIGN.md` is the visual authority ("Sound Boxes"). In short, flat surfaces with shadows only on things that float, one action color (Wizard Hat Violet), pastels only for results, rounded corners (16px cards and tiles, 24px big containers), and no gradients or hover scaling. `PRODUCT.md` has who the product serves. `.impeccable/design.json` is generated from `DESIGN.md`, so edit `DESIGN.md` rather than the JSON.
 
 ### WebSocket Message Types
 
@@ -417,7 +417,7 @@ take `1`, `true`, `yes` or `on`. Each accepted change has one, so the original b
 ### Frontend
 - All API calls go through `src/api.ts`
 - Use `useAudioTransport` hook for WebSocket/SSE abstraction
-- Follow `STYLE_GUIDELINES.md` for consistent Tailwind patterns
+- Follow `DESIGN.md` for colors, type, shapes, depth and components
 - Use CSS variables for colors (oklch color space)
 - Practice components should handle streaming responses progressively
 
@@ -454,7 +454,8 @@ take `1`, `true`, `yes` or `on`. Each accepted change has one, so the original b
 | Client ML | `frontend/src/services/phonemeExtractor.ts` |
 | DB models | `backend/models/` |
 | Pydantic schemas | `backend/schemas/` |
-| Style guidelines | `frontend/STYLE_GUIDELINES.md` |
+| Design system (visual rules, tokens) | `DESIGN.md` |
+| Product context (users, commitments) | `PRODUCT.md` |
 | Vercel config (deploys, redirects, headers) | `frontend/vercel.json` |
 
 ## Glossary

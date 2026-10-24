@@ -39,7 +39,7 @@ const PhonicsGrid = ({
   }, [classId, token, refreshKey]);
 
   return (
-    <Card className="gap-0 rounded-2xl py-0 shadow-xs">
+    <Card className="gap-0 rounded-2xl py-0">
       <div className="p-6">
         <h2 className="text-lg font-bold text-foreground">Phonics path</h2>
         <p className="mt-1 mb-4 text-sm text-muted-foreground">

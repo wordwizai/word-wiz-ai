@@ -37,7 +37,7 @@ const PatternFinish = ({
     <main className="flex min-h-dvh items-center justify-center bg-background p-6">
       <section
         aria-labelledby="finish-heading"
-        className="w-full max-w-md rounded-3xl bg-card p-8 text-center shadow-sm ring-1 ring-border"
+        className="w-full max-w-md rounded-3xl bg-card p-8 text-center ring-1 ring-border"
       >
         <motion.span
           initial={reduceMotion ? false : { scale: 0.6, opacity: 0 }}

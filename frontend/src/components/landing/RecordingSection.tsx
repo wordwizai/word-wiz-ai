@@ -23,7 +23,7 @@ const STEPS = [
 /** What happens to a child's recording, in three plain steps. */
 const RecordingSection = () => (
   <LandingSection className="px-4 py-16 sm:px-6 md:py-20">
-    <PenGroup className="mx-auto max-w-6xl space-y-9 rounded-3xl border border-border bg-card p-7 shadow-sm sm:p-12">
+    <PenGroup className="mx-auto max-w-6xl space-y-9 rounded-3xl border border-border bg-card p-7 sm:p-12">
       <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
         <div className="max-w-xl space-y-2.5">
           <h2 className="text-2xl font-bold leading-tight tracking-tight md:text-[34px]">

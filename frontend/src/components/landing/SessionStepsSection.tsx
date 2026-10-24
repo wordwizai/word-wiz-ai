@@ -7,7 +7,7 @@ import { PenGroup, PenMark, PenStroke } from "./TeacherPen";
 import { sectionTitle } from "./styles";
 
 const stepCard =
-  "relative flex h-[250px] flex-col justify-between gap-4 rounded-3xl border border-border bg-card p-7 shadow-xl dark:shadow-black/40";
+  "relative flex h-[250px] flex-col justify-between gap-4 rounded-3xl border border-border bg-card p-7";
 
 // Word chips in WordBadge's colors: "good" and "close" bands.
 const goodChip =

@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import LandingSection from "./LandingSection";
 import { PEN_PATHS } from "./penPaths";
 import { PenGroup, PenMark, PenStroke } from "./TeacherPen";
-import { cardGlow, floatingCard, sectionTitle, tryPill } from "./styles";
+import { demoCard, sectionTitle, tryPill } from "./styles";
 
 const POINTS = [
   "Checks every sound in every word",
@@ -41,7 +41,7 @@ const Ow = () => <span className="text-primary">ow</span>;
 const SoundBoxesSection = ({ id }: { id: string }) => (
   <LandingSection
     id={id}
-    className="scroll-mt-20 bg-gradient-to-b from-primary/5 to-background px-4 py-20 sm:px-6 md:py-24"
+    className="scroll-mt-20 bg-primary/5 px-4 py-20 sm:px-6 md:py-24"
   >
     <div className="mx-auto flex max-w-6xl flex-col items-center gap-14 lg:flex-row lg:gap-16">
       <PenGroup className="w-full max-w-[460px] space-y-5 lg:flex-none lg:basis-[420px]">
@@ -70,10 +70,9 @@ const SoundBoxesSection = ({ id }: { id: string }) => (
       </PenGroup>
 
       <div className="relative w-full min-w-0 flex-1 p-3 sm:p-6">
-        <div aria-hidden="true" className={cardGlow} />
         <PenGroup
           amount={0.5}
-          className={cn(floatingCard, "p-6 sm:p-10")}
+          className={cn(demoCard, "p-6 sm:p-10")}
         >
           <figure className="m-0 space-y-7">
             <div className="flex flex-wrap items-center justify-between gap-3">

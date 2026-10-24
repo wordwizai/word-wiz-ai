@@ -263,7 +263,7 @@ const PracticePageTemplate = ({ pattern }: { pattern: PhonicsPattern }) => {
                     <Link
                       key={item.slug}
                       to={`/practice-words/${item.slug}`}
-                      className="rounded-lg border bg-card p-4 hover:shadow-md transition-shadow"
+                      className="rounded-lg border bg-card p-4 hover:border-primary/50 transition-colors"
                     >
                       <div className="font-semibold">{item.displayName}</div>
                       <div className="text-sm text-muted-foreground">

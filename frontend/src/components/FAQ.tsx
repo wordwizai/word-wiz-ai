@@ -96,7 +96,7 @@ const FAQ: React.FC = () => {
           </p>
         </PenGroup>
 
-        <div className="min-w-0 flex-1 rounded-3xl border border-border bg-card px-5 py-2 shadow-sm sm:px-7">
+        <div className="min-w-0 flex-1 rounded-3xl border border-border bg-card px-5 py-2 sm:px-7">
           {faqs.map((faq, index) => {
             const open = openIndex === index;
             return (

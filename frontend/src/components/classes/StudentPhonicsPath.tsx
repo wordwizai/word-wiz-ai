@@ -36,7 +36,7 @@ const StudentPhonicsPath = ({
   }, [classId, studentId, token]);
 
   return (
-    <Card className="gap-0 rounded-2xl py-0 shadow-xs">
+    <Card className="gap-0 rounded-2xl py-0">
       <div className="p-6">
         <h2 className="text-lg font-bold text-foreground mb-4">Phonics path</h2>
         {error ? (

@@ -127,7 +127,7 @@ const Settings = () => {
         </TabsList>
 
         <TabsContent value="profile">
-          <Card className="rounded-2xl shadow-xs">
+          <Card className="rounded-2xl">
             <CardHeader>
               <CardTitle>Profile Settings</CardTitle>
               <CardDescription>
@@ -161,7 +161,7 @@ const Settings = () => {
         </TabsContent>
 
         <TabsContent value="account">
-          <Card className="rounded-2xl shadow-xs">
+          <Card className="rounded-2xl">
             <CardHeader>
               <CardTitle>Account Settings</CardTitle>
               <CardDescription>
@@ -207,7 +207,7 @@ const Settings = () => {
         </TabsContent>
 
         <TabsContent value="appearance">
-          <Card className="rounded-2xl shadow-xs">
+          <Card className="rounded-2xl">
             <CardHeader>
               <CardTitle>Appearance Settings</CardTitle>
               <CardDescription>
@@ -244,7 +244,7 @@ const Settings = () => {
 
 
         <TabsContent value="performance">
-          <Card className="rounded-2xl shadow-xs">
+          <Card className="rounded-2xl">
             <CardHeader>
               <CardTitle>Performance Settings</CardTitle>
               <CardDescription>

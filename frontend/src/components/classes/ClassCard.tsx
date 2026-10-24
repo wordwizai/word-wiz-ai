@@ -22,7 +22,6 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { deleteClass, leaveClass, type Class, type ClassWithTeacher } from "@/api";
-import { activityPastel } from "@/lib/activities";
 import { cn } from "@/lib/utils";
 import StudentList from "./StudentList";
 
@@ -86,17 +85,12 @@ const ClassCard = ({
   const studentCount = "student_count" in classItem ? classItem.student_count : undefined;
   const teacher = "teacher" in classItem ? classItem.teacher : null;
   const showTeacherTools = isTeacher && viewMode === "teacher";
-  // Same id-to-pastel rule as activities, so a class keeps its colour.
-  const pastel = activityPastel(classItem.id);
 
   return (
-    <article className="flex flex-col rounded-2xl border bg-card p-5 shadow-xs">
+    <article className="flex flex-col rounded-2xl border bg-card p-5">
       {/* Header */}
       <div className="flex items-start gap-4">
-        <span
-          className="flex size-10 shrink-0 items-center justify-center rounded-xl"
-          style={{ backgroundColor: pastel.background, color: pastel.foreground }}
-        >
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
           <Users className="size-5" />
         </span>
         <div className="min-w-0 flex-1">

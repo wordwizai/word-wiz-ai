@@ -4,7 +4,6 @@ import type { StudentAssignment } from "@/api";
 import { SectionHeader } from "@/components/AppPage";
 import PatternStatusChip from "@/components/phonics/PatternStatusChip";
 import { useStartPattern } from "@/hooks/usePhonics";
-import { activityPastel } from "@/lib/activities";
 import { orderAssignments, type PatternStatus } from "@/lib/phonics";
 import { cn } from "@/lib/utils";
 
@@ -53,7 +52,6 @@ const TeacherAssignments = ({
       />
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((assignment) => {
-          const pastel = activityPastel(assignment.id);
           const isStarting = startingSlug === assignment.pattern_slug;
           return (
             <li key={assignment.id}>
@@ -63,19 +61,16 @@ const TeacherAssignments = ({
                 disabled={startingSlug !== null}
                 aria-busy={isStarting}
                 className={cn(
-                  "flex h-full w-full flex-col rounded-2xl p-5 text-left",
-                  "shadow-sm ring-1 ring-inset ring-black/5",
-                  "dark:shadow-black/50 dark:inset-shadow-2xs dark:inset-shadow-white/10",
+                  "flex h-full w-full flex-col rounded-2xl border border-border bg-card p-5 text-left",
                   "transition-all duration-200 outline-none",
-                  "hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.99]",
+                  "hover:border-primary/50 active:scale-[0.99]",
                   "focus-visible:ring-[3px] focus-visible:ring-ring/60",
-                  "disabled:cursor-default disabled:hover:translate-y-0 disabled:hover:shadow-sm",
+                  "disabled:cursor-default disabled:hover:border-border",
                   startingSlug !== null && !isStarting && "opacity-60"
                 )}
-                style={{ backgroundColor: pastel.background }}
               >
                 <span className="flex items-center justify-between gap-2">
-                  <span className="truncate text-xs font-medium text-foreground/70">
+                  <span className="truncate text-xs font-medium text-muted-foreground">
                     {assignment.class_name}
                   </span>
                   <PatternStatusChip
@@ -84,19 +79,13 @@ const TeacherAssignments = ({
                     className="ring-1 ring-inset ring-black/5"
                   />
                 </span>
-                <span
-                  className="mt-3 text-lg font-semibold leading-snug"
-                  style={{ color: pastel.foreground }}
-                >
+                <span className="mt-3 text-lg font-semibold leading-snug text-foreground">
                   {assignment.pattern_name}
                 </span>
-                <span className="mt-1 text-sm text-foreground/70">
+                <span className="mt-1 text-sm text-muted-foreground">
                   {assignment.unit_title}
                 </span>
-                <span
-                  className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold"
-                  style={{ color: pastel.foreground }}
-                >
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-primary">
                   {isStarting ? (
                     <>
                       <Loader2 className="size-4 animate-spin" />

@@ -102,7 +102,7 @@ const PracticeWordsHub = () => {
                       <Link
                         key={pattern.slug}
                         to={`/practice-words/${pattern.slug}`}
-                        className="rounded-lg border bg-card p-4 hover:shadow-md transition-shadow"
+                        className="rounded-lg border bg-card p-4 hover:border-primary/50 transition-colors"
                       >
                         <div className="font-semibold">
                           {pattern.displayName}

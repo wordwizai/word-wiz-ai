@@ -183,8 +183,8 @@ const TryIntro = ({
   count: number;
   onStart: () => void;
 }) => (
-  <main className="flex min-h-dvh items-center justify-center bg-gradient-to-br from-background to-purple-50/50 px-4 py-10">
-    <Card className="w-full max-w-lg rounded-3xl shadow-lg">
+  <main className="flex min-h-dvh items-center justify-center bg-background px-4 py-10">
+    <Card className="w-full max-w-lg rounded-3xl">
       <CardContent className="space-y-6 p-6 sm:p-8">
         <div className="flex items-center gap-3">
           <img src={wordWizIcon} alt="" className="size-10" />
@@ -253,8 +253,8 @@ const TryEnding = ({
   pattern: PhonicsPattern;
   onRestart: () => void;
 }) => (
-  <main className="flex min-h-dvh items-center justify-center bg-gradient-to-br from-background to-purple-50/50 px-4 py-10">
-    <Card className="w-full max-w-lg rounded-3xl shadow-lg">
+  <main className="flex min-h-dvh items-center justify-center bg-background px-4 py-10">
+    <Card className="w-full max-w-lg rounded-3xl">
       <CardContent className="space-y-6 p-6 text-center sm:p-8">
         <img src={wordWizIcon} alt="" className="mx-auto size-14" />
         <h1 className="text-2xl font-bold text-foreground">

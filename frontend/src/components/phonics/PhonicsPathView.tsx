@@ -45,7 +45,7 @@ const PhonicsPathView = ({
             <li key={unit.id}>
               <details
                 open={unit.id === nextUnit}
-                className="group rounded-2xl border bg-card shadow-xs"
+                className="group rounded-2xl border bg-card"
               >
                 <summary className="flex min-h-16 cursor-pointer list-none items-center gap-4 rounded-2xl px-4 py-3 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60 sm:px-5 [&::-webkit-details-marker]:hidden">
                   <span

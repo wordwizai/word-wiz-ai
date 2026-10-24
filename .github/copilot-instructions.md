@@ -61,7 +61,7 @@ self.phoneme_extractor = PhonemeExtractorONNX()  # core/phoneme_extractor_onnx.p
 
 ### Frontend Conventions
 
-- **UI**: shadcn/ui + Radix primitives, Tailwind CSS with oklch colors (see `STYLE_GUIDELINES.md`)
+- **UI**: shadcn/ui + Radix primitives, Tailwind CSS with oklch colors (see `DESIGN.md`)
 - **State**: React Context (`AuthContext`, `SettingsContext`, `ThemeContext`)
 - **API calls**: Centralized in `src/api.ts`, uses axios with `VITE_API_URL`
 - **Audio transport**: `hooks/useAudioTransport.ts` abstracts WebSocket/SSE

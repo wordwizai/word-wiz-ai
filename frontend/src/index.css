@@ -10,7 +10,7 @@
   --font-ipa: "Charis SIL", serif;
   /* IPA set beside sans UI (the home page's sound labels); Andika has the glyphs */
   --font-ipa-sans: "Andika", "Charis SIL", sans-serif;
-  /* Teacher's-pen notes on marketing pages only (see STYLE_GUIDELINES.md) */
+  /* Teacher's-pen notes on marketing pages only (see DESIGN.md) */
   --font-hand: "Nanum Pen Script", "Caveat", cursive;
 }
 

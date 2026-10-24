@@ -11,9 +11,9 @@
     {
       "name": "wordwiz-dev",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "frontend", "run", "dev", "--", "--port", "5174", "--strictPort"],
+      "runtimeArgs": ["--prefix", "frontend", "run", "dev"],
       "port": 5174,
-      "autoPort": false
+      "autoPort": true
     },
     {
       "name": "wordwiz-app-dev",

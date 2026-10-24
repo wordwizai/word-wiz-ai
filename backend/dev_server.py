@@ -46,8 +46,13 @@ DEV_CLASS_CODE = "DEVRM4"
 
 def configure_environment():
     os.environ["DATABASE_URL"] = f"sqlite:///{DEV_DB.as_posix()}"
-    # The frontend dev configs in .claude/launch.json use 5173 and 5174.
-    os.environ["EXTRA_CORS_ORIGINS"] = "http://localhost:5174,http://127.0.0.1:5173"
+    # The frontend dev configs in .claude/launch.json start at 5173, and
+    # wordwiz-dev moves to a free port when another chat already holds 5174.
+    os.environ["EXTRA_CORS_ORIGINS"] = ",".join(
+        f"http://{host}:{port}"
+        for host in ("localhost", "127.0.0.1")
+        for port in range(5173, 5200)
+    )
     # Log lines contain emoji; on a Windows code page printing them raises
     # UnicodeEncodeError mid-request (it broke the audio WebSocket).
     os.environ["PYTHONUTF8"] = "1"

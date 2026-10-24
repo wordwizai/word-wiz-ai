@@ -43,6 +43,9 @@ export default defineConfig({
   },
   // Enable WASM multi-threading with crossOriginIsolated headers
   server: {
+    // The desktop app hands a free port over in PORT (autoPort in .claude/launch.json)
+    port: Number(process.env.PORT) || undefined,
+    strictPort: Boolean(process.env.PORT),
     headers: {
       "Cross-Origin-Opener-Policy": "same-origin",
       "Cross-Origin-Embedder-Policy": "require-corp",

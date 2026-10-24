@@ -70,16 +70,20 @@ const About = () => {
 
       {/* Hero Section */}
       <motion.section
-        className="px-6 py-20 bg-background"
+        className="px-6 py-20 bg-gradient-to-br from-background to-purple-50/50 dark:to-primary/10"
         variants={fadeUpVariant}
         initial="hidden"
         animate="visible"
         transition={{ duration: 0.6 }}
       >
         <div className="max-w-4xl mx-auto text-center space-y-6">
-          <div className="w-24 h-24 bg-primary/10 rounded-3xl flex items-center justify-center mx-auto mb-8">
+          <motion.div
+            className="w-24 h-24 bg-gradient-to-br from-primary/60 to-purple-300 rounded-3xl flex items-center justify-center shadow-2xl mx-auto mb-8"
+            whileHover={{ scale: 1.05, rotate: 5 }}
+            transition={{ type: "spring", stiffness: 300 }}
+          >
             <Mascot mood="idle" label="Word Wiz AI" className="size-14" />
-          </div>
+          </motion.div>
           <motion.h1
             className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-foreground"
             initial={{ opacity: 0, y: 20 }}
@@ -127,25 +131,30 @@ const About = () => {
           >
             {[
               {
-                icon: <Target className="w-6 h-6" />,
+                icon: <Target className="w-6 h-6 text-blue-600" />,
+                iconBg: "from-blue-200 to-purple-200",
                 title: "Personalized Learning",
                 text: "Our AI adapts to individual reading levels and learning styles to provide targeted support.",
               },
               {
-                icon: <DollarSign className="w-6 h-6" />,
+                icon: <DollarSign className="w-6 h-6 text-red-500" />,
+                iconBg: "from-red-200 to-pink-200",
                 title: "Completely Free",
                 text: "Quality reading support for all students and educators, with no cost or subscriptions.",
               },
               {
-                icon: <Users className="w-6 h-6" />,
+                icon: <Users className="w-6 h-6 text-green-600" />,
+                iconBg: "from-green-200 to-blue-200",
                 title: "Empowering Educators",
                 text: "Tools and insights to help teachers and parents support their students' reading journey.",
               },
             ].map((mission, i) => (
               <div key={i}>
-                <Card className="text-center h-full rounded-3xl">
+                <Card className="bg-gradient-to-br from-white to-purple-50/50 border-2 border-purple-100/50 dark:from-card dark:to-card dark:border-border shadow-xl text-center h-full hover:shadow-2xl transition-shadow rounded-3xl">
                   <CardHeader className="pb-4">
-                    <div className="w-12 h-12 bg-primary/10 text-primary rounded-xl flex items-center justify-center mx-auto mb-4">
+                    <div
+                      className={`w-12 h-12 bg-gradient-to-r ${mission.iconBg} rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg`}
+                    >
                       {mission.icon}
                     </div>
                     <CardTitle className="text-xl font-semibold">
@@ -311,16 +320,19 @@ const About = () => {
                 icon: <Instagram className="w-6 h-6" />,
                 label: "Instagram",
                 href: "https://instagram.com/wordwizai",
+                color: "from-pink-700 to-purple-600",
               },
               {
                 icon: <Github className="w-6 h-6" />,
                 label: "GitHub",
                 href: "https://github.com/wordwizai",
+                color: "from-gray-600 to-gray-800",
               },
               {
                 icon: <Mail className="w-6 h-6" />,
                 label: "Email",
                 href: "mailto:contactwordwizai@gmail.com",
+                color: "from-blue-600 to-cyan-700",
               },
             ].map((social, i) => (
               <div key={i}>
@@ -328,18 +340,23 @@ const About = () => {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block rounded-2xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  className="block"
                 >
-                  <div className="p-6 rounded-2xl border border-border bg-card text-foreground transition-colors hover:border-primary/50">
+                  <motion.div
+                    className={`p-6 bg-gradient-to-br ${social.color} rounded-2xl text-white shadow-xl hover:shadow-2xl transition-shadow group`}
+                    whileHover={{ scale: 1.05, y: -4 }}
+                    whileTap={{ scale: 0.95 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                  >
                     <div className="flex flex-col items-center gap-3">
-                      <div className="p-2 bg-primary/10 text-primary rounded-xl">
+                      <div className="p-2 bg-white/20 rounded-xl backdrop-blur-sm">
                         {social.icon}
                       </div>
                       <span className="text-sm font-semibold">
                         {social.label}
                       </span>
                     </div>
-                  </div>
+                  </motion.div>
                 </a>
               </div>
             ))}

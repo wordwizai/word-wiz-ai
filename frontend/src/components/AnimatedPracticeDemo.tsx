@@ -2,7 +2,6 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { WordBadge } from "./WordBadge";
 import { Mic, Volume2 } from "./icons";
 import { useEffect, useState, useRef } from "react";
-import { demoCard } from "./landing/styles";
 
 // Demo sentences with PER scores and feedback messages
 const DEMO_SENTENCES = [
@@ -100,8 +99,12 @@ const AnimatedPracticeDemo = () => {
 
   return (
     <div className="relative w-full h-full flex items-center justify-center p-4 md:p-8">
+      {/* Background glow effect. The light pastels turn into a white halo
+          on a dark page, so dark mode uses a faint brand purple instead. */}
+      <div className="absolute inset-0 bg-gradient-to-br from-purple-100/50 via-pink-50/30 to-blue-50/30 dark:from-primary/15 dark:via-primary/5 dark:to-transparent rounded-3xl blur-xl" />
+
       {/* Main demo container */}
-      <div className={`${demoCard} w-full max-w-4xl p-6 md:p-8 lg:p-12`}>
+      <div className="relative w-full max-w-4xl bg-white/80 dark:bg-card/80 backdrop-blur-sm rounded-3xl shadow-2xl dark:shadow-black/50 border-2 border-purple-200/50 dark:border-primary/20 p-6 md:p-8 lg:p-12">
         {/* Status indicator */}
         <motion.div
           className="flex items-center justify-center gap-3 mb-8"

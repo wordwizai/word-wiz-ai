@@ -1,5 +1,27 @@
 import { format, isToday, isYesterday } from "date-fns";
 
+// Each activity keeps the same pastel everywhere it appears, picked by
+// `id % 9` in this order (see the Word Wiz design system, Colour).
+const PASTELS = [
+  "pastel-blue",
+  "pastel-mint",
+  "pastel-peach",
+  "pastel-purple",
+  "pastel-pink",
+  "pastel-lavender",
+  "pastel-yellow",
+  "pastel-coral",
+  "pastel-teal",
+] as const;
+
+export function activityPastel(id: number) {
+  const name = PASTELS[Math.abs(id) % PASTELS.length];
+  return {
+    background: `var(--${name})`,
+    foreground: `var(--${name}-foreground)`,
+  };
+}
+
 const TYPE_LABELS: Record<string, string> = {
   unlimited: "Free practice",
   story: "Story",

@@ -5,8 +5,13 @@
 export const sectionTitle =
   "text-3xl font-bold leading-[1.1] tracking-tight md:text-4xl lg:text-[44px]";
 
-/** The flat demo card, defined by its border rather than a shadow. */
-export const demoCard = "relative rounded-3xl border border-border bg-card";
+/** Soft color halo behind a floating card, the same one the hero demo uses. */
+export const cardGlow =
+  "absolute inset-0 rounded-3xl bg-gradient-to-br from-purple-100/55 via-pink-50/35 to-blue-50/35 blur-xl dark:from-primary/15 dark:via-primary/5 dark:to-transparent";
+
+/** The floating white card that sits on a cardGlow. */
+export const floatingCard =
+  "relative rounded-3xl border-2 border-purple-200/50 bg-white/85 shadow-2xl backdrop-blur-sm dark:border-primary/20 dark:bg-card/85 dark:shadow-black/50";
 
 /** The pill the hero demo uses for "try this sound" feedback. */
 export const tryPill =

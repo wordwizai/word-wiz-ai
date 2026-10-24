@@ -184,21 +184,21 @@ components:
 
 A reading teacher draws one box for each sound in a word, and Word Wiz is built the same way. Words a child reads sit in soft, chunky boxes. The sounds inside a word sit in smaller boxes. Cards, chips and navigation rows are the same rounded box at different sizes. The page around them stays pale and quiet, so the boxes and the words inside them carry the whole screen.
 
-The system is soft and chunky without being loud. Corners are generous, borders on reading tiles are a full 2px, and every control a child touches is at least 44px, with the mic at 96px. Surfaces are flat at rest. Depth is saved for things that actually float over the page. One violet, Wizard Hat Violet, means "do this", and the pastels never decorate. They only say how a sound or a pattern went.
+The system is soft and chunky without being loud. Corners are generous, borders on reading tiles are a full 2px, and every control a child touches is at least 44px, with the mic at 96px. Surfaces are flat at rest. Depth is saved for things that actually float over the page. One violet, Wizard Hat Violet, means "do this". The pastels are where the personality lives. Every activity wears its own pastel on every screen it appears on, and on word tiles mint, yellow and pink say how a sound went.
 
-Two layers sit on top of the boxes and stay in their lanes. The wizard-hat mascot appears at moments (listening, talking, celebrating) and holds still beside a sentence. The teacher's pen, handwriting and loose ink strokes, marks up marketing pages only, never the practice screen or anything a child reads. Gradient text, gradient buttons and pastel tints chosen by id are retired, and the older pages that still use them are being moved over.
+Two layers sit on top of the boxes and stay in their lanes. The wizard-hat mascot appears at moments (listening, talking, celebrating) and holds still beside a sentence. The teacher's pen, handwriting and loose ink strokes, marks up marketing pages only, never the practice screen or anything a child reads. Gradient headline text and gradient buttons are retired, but soft color is welcome around them on marketing pages, like the violet glow behind each demo card and the colored icon and social tiles on About and Contact.
 
 **Key Characteristics:**
 - Every word and every sound lives in a rounded box.
 - One action color, Wizard Hat Violet, on a pale morning-paper page.
-- Pastels carry meaning (read well, almost, practice this, keep going), never decoration.
-- Flat at rest, with shadows only on things that float.
+- Every activity wears its own pastel, and the same pastels mark read well, almost and practice this on word tiles.
+- White surfaces are flat at rest. Pastel activity cards rest with a soft shadow and lift on hover, and marketing demo cards float on a soft violet glow.
 - Big type for anything a child reads, and big targets for anything a child taps.
 - Poppins everywhere, with IPA set in fonts that have the glyphs.
 
 ## Colors
 
-A pale, cool page with one confident violet and a small set of meaning-bearing pastels, each paired with a dark ink of its own hue for text.
+A pale, cool page with one confident violet and a full set of pastels, each paired with a dark ink of its own hue for text.
 
 ### Primary
 - **Wizard Hat Violet** (oklch(0.54 0.16 280)): Buttons, the mic, links, focus rings, the active sidebar icon, and the second line of two-line section headlines. Lightness 0.54 keeps white text on it, and it as text on the page, above 4.5:1. Hover is the same violet at 90% opacity.
@@ -213,6 +213,7 @@ A pale, cool page with one confident violet and a small set of meaning-bearing p
 - **Practice Pink** (#fce7f3, ink #8b1a3a): A word to practice and the sound that slipped. Always with a solid outline.
 - **Keep Going Blue** (#e0f2fe, ink #1e3a8a): A pattern in progress.
 - **Try This Orange** (#ffedd5, ink #9a3412): The "try this sound" feedback pill and the spoken-feedback speaker badge.
+- **Activity Pastels** (blue, mint, peach, purple, pink, lavender, yellow, coral and teal in `index.css`, each with its `-foreground` ink): Every activity, class and assignment takes one by `id % 9` through `activityPastel` in `lib/activities.ts`, so a story keeps its color on every screen. The card fills with the pastel, and its title, icon and Start link use the ink.
 
 ### Neutral
 - **Morning Paper** (oklch(0.99 0.005 240)): The page background everywhere.
@@ -230,7 +231,7 @@ A pale, cool page with one confident violet and a small set of meaning-bearing p
 ### Named Rules
 **The One Voice Rule.** Wizard Hat Violet is the only color that means "act here". Nothing else is filled violet, and no second accent competes with it.
 
-**The Meaning-Only Pastel Rule.** A pastel always says how something went (read well, almost, practice this, keep going, try this). Pastel tints picked by id or for variety are left over from the old UI and are being removed.
+**The Same Color Everywhere Rule.** An activity's pastel comes from its id through `activityPastel`, never picked by hand, so a story, class or assignment keeps one color on every screen it appears on.
 
 **The Never Color Alone Rule.** Every score also changes its outline (none for read well, dashed for almost, solid for practice) and carries a spoken or written label, so no child has to tell red from green.
 
@@ -279,15 +280,16 @@ Spacing follows a 4px base with steps at 8, 16, 24, 32 and 40px. Cards pad 20px 
 
 The system is flat at rest. Surfaces are told apart by tone (Morning Paper page, Card White card, Cloud fill) and by a 1px Box Line border or a faint 5% black inset ring, not by shadow. Shadow belongs only to things that truly float over the page, which are menus, popovers, dialogs, toasts, the mic button, and the navigation bars that stay pinned over scrolling content.
 
-Today the code is softer than this rule. Activity and dashboard cards rest with a small shadow and lift 2px on hover, and the marketing demo cards float on a large shadow over a blurred violet glow. Those are being flattened toward border-defined cards.
+There are two exceptions, and both are where the personality lives. The pastel cards (activity cards, assignment cards and the dashboard's "pick up where you left off" card) rest with a small shadow and a 5% black inset ring and lift 2px on hover, which is part of what makes the dashboard feel alive. On marketing pages the demo cards float on a large soft shadow over a blurred violet, pink and blue glow (`cardGlow` and `floatingCard` in `landing/styles.ts`), and the home page's three step cards rest on a large shadow.
 
 ### Shadow Vocabulary
 - **Floating control** (`box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)`): The mic button at rest and while recording, where it also gains an 8px Wizard Hat Violet ring at 20%.
 - **Frosted navbar** (`box-shadow: 0 4px 30px oklch(0.54 0.16 280 / 0.12), inset 0 -1px 0 oklch(0.54 0.16 280 / 0.10), inset 0 1px 0 oklch(1 0 0 / 0.85)`): The sticky marketing navbar, over a 72% lavender-tinted background blurred 24px.
 - **Frosted bottom nav** (`box-shadow: 0 8px 32px oklch(0 0 0 / 0.10), 0 2px 8px oklch(0 0 0 / 0.06), inset 0 1px 0 oklch(1 0 0 / 0.75)`): The floating mobile navigation pill, over 72% white blurred 20px.
+- **Demo card float** (`box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25)`): Marketing demo cards, at 85% white with a 2px soft violet border, over the violet glow.
 
 ### Named Rules
-**The Flat At Rest Rule.** A card, tile or panel that sits in the page has no drop shadow. If it doesn't float, it doesn't cast.
+**The Flat At Rest Rule.** A white card, tile or panel that sits in the page has no drop shadow. If it doesn't float, it doesn't cast. Pastel activity cards and marketing demo cards are the exceptions.
 
 ## Shapes
 
@@ -315,10 +317,10 @@ Soft, chunky and plain, solid color with no gradient.
 
 ### Cards / Containers
 - **Corner Style:** 16px for standard cards, 24px for the big feature card and the sentence card.
-- **Background:** Card White on Morning Paper.
-- **Shadow Strategy:** None at rest (see Elevation & Depth). Definition comes from a 1px Box Line border or a 5% black inset ring.
-- **Border:** 1px Box Line.
-- **Internal Padding:** 20px, 32px for the large dashboard card. Activity cards currently take a pastel by id, which is being replaced by neutral cards with the activity's icon in a soft 40px tile.
+- **Background:** Card White on Morning Paper, except activity, assignment and "pick up where you left off" cards, which fill with their activity pastel. Class cards and recent rows show the pastel in their 40px icon tile.
+- **Shadow Strategy:** None at rest for white cards, which take their definition from a 1px Box Line border. Pastel cards keep a small shadow, a 5% black inset ring and a 2px lift on hover (see Elevation & Depth).
+- **Border:** 1px Box Line on white cards.
+- **Internal Padding:** 20px, 32px for the large dashboard card. On a pastel card the icon sits in a 40px tile of white at 60%.
 
 ### Inputs / Fields
 - **Style:** 1px Box Line stroke on a transparent fill, 10px corners, 36px tall, 16px text on phones so iOS never zooms.
@@ -353,7 +355,8 @@ Marketing pages only, as if a reading teacher had marked up the real product UI.
 - **Do** put every word a child reads in its own word tile, at least 24px (36px from 768px) in Pencil Black.
 - **Do** keep Wizard Hat Violet (oklch(0.54 0.16 280)) as the only fill for primary actions, the mic and links.
 - **Do** pair every score color with its outline (none, dashed, solid) and a label.
-- **Do** keep surfaces flat at rest and separate them with tone and a 1px Box Line border.
+- **Do** give every activity, class and assignment its pastel from `activityPastel`.
+- **Do** keep white surfaces flat at rest and separate them with tone and a 1px Box Line border.
 - **Do** give every touch target at least 44px, and the mic 96px.
 - **Do** set IPA in Andika or Charis SIL.
 - **Do** use Open line icons from `icons.tsx` at a 2.2px stroke, and 2.8px on kid screens.
@@ -361,10 +364,10 @@ Marketing pages only, as if a reading teacher had marked up the real product UI.
 - **Do** design both themes, using the dark-mode roles rather than inverting colors.
 
 ### Don't:
-- **Don't** use gradient text, gradient buttons or gradient backgrounds. They are retired, and About, Contact, Privacy, Login, SignUp and the trust badges still need moving off them.
-- **Don't** tint cards with a pastel picked by id or for variety. Pastels only report how something went.
-- **Don't** add drop shadows or hover lifts to cards that sit in the page.
-- **Don't** scale buttons or cards up on hover.
+- **Don't** use gradient headline text or gradient buttons. They are retired.
+- **Don't** strip the activity pastels to make a screen calmer. The color is the personality.
+- **Don't** add drop shadows or hover lifts to white cards that sit in the page.
+- **Don't** scale buttons or cards up on hover in the app. The colored tiles on About and Contact are the only things that grow on hover.
 - **Don't** put teacher's-pen marks or handwriting on the practice screen, on forms, or on anything a child reads.
 - **Don't** use Pen Ink as a fill, a button or a link color.
 - **Don't** use Warning Red for scores. A word to practice is Practice Pink.

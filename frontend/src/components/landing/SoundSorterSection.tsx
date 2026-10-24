@@ -3,7 +3,7 @@ import { Volume2 } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import LandingSection from "./LandingSection";
 import { PenGroup } from "./TeacherPen";
-import { demoCard, sectionTitle, tryPill } from "./styles";
+import { cardGlow, floatingCard, sectionTitle, tryPill } from "./styles";
 import { BOXES, PRAISE_PER, READINGS, type Score } from "./soundSorter/model";
 import type { SorterControls, SorterInfo } from "./soundSorter/live";
 
@@ -91,7 +91,8 @@ const SoundSorterSection = ({ id }: { id: string }) => {
         </PenGroup>
 
         <div className="relative -mx-2 mt-10 sm:mx-0 sm:p-5">
-          <figure className={cn(demoCard, "m-0 space-y-5 px-2 py-4 sm:p-7")}>
+          <div aria-hidden="true" className={cardGlow} />
+          <figure className={cn(floatingCard, "m-0 space-y-5 px-2 py-4 sm:p-7")}>
             <div ref={holder} className={near ? "w-full" : "aspect-[760/424] w-full"}>
               {near && (
                 <Suspense fallback={<div className="aspect-[760/424] w-full" />}>

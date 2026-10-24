@@ -18,10 +18,10 @@ const ContinuePathCard = ({ path }: { path: PhonicsPath | null }) => {
   const pattern = unit?.patterns.find((p) => p.slug === path.next_slug) ?? null;
 
   return (
-    <div className="@container rounded-3xl border border-border bg-card p-5 sm:p-8">
+    <div className="@container rounded-3xl bg-pastel-mint p-5 shadow-sm ring-1 ring-inset ring-black/5 sm:p-8 dark:shadow-black/50 dark:inset-shadow-2xs dark:inset-shadow-white/10">
       <div className="flex flex-col gap-5 @xl:flex-row @xl:items-center @xl:gap-6">
         <div className="flex min-w-0 flex-1 items-center gap-4 sm:gap-6">
-          <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary sm:size-20">
+          <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white/60 text-pastel-mint-foreground sm:size-20 dark:bg-white/10">
             {pattern ? (
               <Blocks className="size-7 sm:size-10" />
             ) : (
@@ -29,13 +29,13 @@ const ContinuePathCard = ({ path }: { path: PhonicsPath | null }) => {
             )}
           </span>
           <div className="min-w-0">
-            <p className="text-sm font-medium text-muted-foreground">
+            <p className="text-sm font-medium text-foreground/70">
               {unit ? `Unit ${unitIndex + 1} · ${unit.title}` : "Phonics path"}
             </p>
-            <h3 className="mt-1 text-xl leading-tight font-bold tracking-tight text-foreground sm:text-3xl">
+            <h3 className="mt-1 text-xl leading-tight font-bold tracking-tight text-pastel-mint-foreground sm:text-3xl">
               {pattern ? pattern.name : "Every unit done!"}
             </h3>
-            <p className="mt-1 text-sm text-muted-foreground">
+            <p className="mt-1 text-sm text-foreground/70">
               {unit
                 ? `${unit.mastered_count} of ${unit.patterns.length} done in this unit`
                 : "Pick any pattern to read it again."}

@@ -8,7 +8,7 @@ import { Button } from "./ui/button";
 import { GoogleIcon } from "./GoogleIcon";
 import { trackSignupClick } from "@/utils/analytics";
 import { PenGroup } from "./landing/TeacherPen";
-import { demoCard, sectionTitle } from "./landing/styles";
+import { cardGlow, floatingCard, sectionTitle } from "./landing/styles";
 
 interface LandingPageCTAProps {
   fadeUpVariant: {
@@ -31,10 +31,11 @@ const LandingPageCTA = ({ fadeUpVariant }: LandingPageCTAProps) => {
       transition={{ duration: 0.6 }}
     >
       <div className="relative mx-auto max-w-[900px] p-3 sm:p-6">
+        <div aria-hidden="true" className={cardGlow} />
         <PenGroup
           amount={0.6}
           className={cn(
-            demoCard,
+            floatingCard,
             "flex flex-col items-center gap-5 px-5 py-10 text-center sm:px-14 sm:py-16"
           )}
         >

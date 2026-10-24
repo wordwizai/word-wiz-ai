@@ -96,16 +96,20 @@ ${name} (${email})`
 
       {/* Hero Section */}
       <motion.section
-        className="px-6 py-20 bg-background"
+        className="px-6 py-20 bg-gradient-to-br from-background to-purple-50/50 dark:to-primary/10"
         variants={fadeUpVariant}
         initial="hidden"
         animate="visible"
         transition={{ duration: 0.6 }}
       >
         <div className="max-w-4xl mx-auto text-center space-y-6">
-          <div className="w-24 h-24 bg-primary/10 rounded-3xl flex items-center justify-center mx-auto mb-8">
-            <MessageCircle className="w-14 h-14 text-primary" />
-          </div>
+          <motion.div
+            className="w-24 h-24 bg-gradient-to-br from-primary/60 to-purple-300 rounded-3xl flex items-center justify-center shadow-2xl mx-auto mb-8"
+            whileHover={{ scale: 1.05, rotate: 5 }}
+            transition={{ type: "spring", stiffness: 300 }}
+          >
+            <MessageCircle className="w-14 h-14 text-white" />
+          </motion.div>
           <motion.h1
             className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-foreground"
             initial={{ opacity: 0, y: 20 }}
@@ -144,7 +148,7 @@ ${name} (${email})`
               whileInView="visible"
               viewport={{ once: true }}
             >
-              <Card className="rounded-3xl">
+              <Card className="bg-gradient-to-br from-white to-purple-50/50 border-2 border-purple-100/50 dark:from-card dark:to-card dark:border-border shadow-xl rounded-3xl">
                 <CardHeader>
                   <CardTitle className="text-2xl font-bold flex items-center gap-2">
                     <Send className="w-6 h-6 text-primary" />
@@ -275,13 +279,16 @@ ${name} (${email})`
                     title: "Email",
                     content: "contactwordwizai@gmail.com",
                     action: "mailto:contactwordwizai@gmail.com",
+                    color: "from-blue-600 to-cyan-700",
                   },
                 ].map((item, i) => (
                   <motion.div key={i} variants={childVariant}>
-                    <Card className="rounded-2xl">
+                    <Card className="bg-gradient-to-br from-white to-purple-50/50 border-2 border-purple-100/50 dark:from-card dark:to-card dark:border-border shadow-lg hover:shadow-xl transition-shadow rounded-2xl">
                       <CardContent className="p-6">
                         <div className="flex items-start gap-4">
-                          <div className="p-3 bg-primary/10 text-primary rounded-xl">
+                          <div
+                            className={`p-3 bg-gradient-to-br ${item.color} rounded-xl text-white shadow-lg`}
+                          >
                             {item.icon}
                           </div>
                           <div className="flex-1">
@@ -344,12 +351,14 @@ ${name} (${email})`
                 icon: <Instagram className="w-8 h-8" />,
                 label: "Instagram",
                 href: "https://instagram.com/wordwizai",
+                color: "from-pink-700 to-purple-600",
                 description: "Educational tips & updates",
               },
               {
                 icon: <Github className="w-8 h-8" />,
                 label: "GitHub",
                 href: "https://github.com/wordwizai",
+                color: "from-gray-600 to-gray-800",
                 description: "Open source contributions",
               },
             ].map((social, i) => (
@@ -358,23 +367,28 @@ ${name} (${email})`
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block h-full rounded-3xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  className="block"
                 >
-                  <div className="p-6 h-full rounded-3xl border border-border bg-card text-foreground transition-colors hover:border-primary/50">
+                  <motion.div
+                    className={`p-6 bg-gradient-to-br ${social.color} rounded-3xl text-white shadow-xl hover:shadow-2xl transition-shadow group h-full`}
+                    whileHover={{ scale: 1.05, y: -6 }}
+                    whileTap={{ scale: 0.95 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                  >
                     <div className="flex flex-col items-center gap-4 text-center">
-                      <div className="p-3 bg-primary/10 text-primary rounded-2xl">
+                      <div className="p-3 bg-white/20 rounded-2xl backdrop-blur-sm">
                         {social.icon}
                       </div>
                       <div>
                         <h3 className="text-lg font-bold mb-1">
                           {social.label}
                         </h3>
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-xs">
                           {social.description}
                         </p>
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 </a>
               </motion.div>
             ))}

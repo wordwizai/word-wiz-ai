@@ -14,6 +14,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useActivities, useStartActivity } from "@/hooks/useActivities";
 import { useMyAssignments, useStartPattern } from "@/hooks/usePhonics";
 import {
+  activityPastel,
   activityTypeLabel,
   friendlyDate,
   pickDailyActivities,
@@ -114,7 +115,7 @@ const Dashboard = () => {
         title={firstName ? `${greeting()}, ${firstName}` : "Welcome back"}
         actions={
           streak > 0 && (
-            <p className="inline-flex items-center gap-2 rounded-full border bg-card px-4 py-2 text-sm font-medium text-foreground">
+            <p className="inline-flex items-center gap-2 rounded-full border bg-card px-4 py-2 text-sm font-medium text-foreground shadow-xs">
               <Flame className="size-4 text-pastel-coral-foreground" />
               {streak}-day streak
             </p>
@@ -159,7 +160,7 @@ const Dashboard = () => {
       {recent.length > 0 && (
         <section aria-labelledby="recent-heading">
           <SectionHeader id="recent-heading" title="Recent" />
-          <ul className="divide-y overflow-hidden rounded-2xl border bg-card">
+          <ul className="divide-y overflow-hidden rounded-2xl border bg-card shadow-xs">
             {recent.map((session) => (
               <li key={session.id}>
                 <RecentRow
@@ -188,17 +189,23 @@ const ContinueCard = ({
   session: DashboardSession;
   onContinue: () => void;
 }) => {
+  const pastel = activityPastel(session.activity.id);
+
   return (
     // Laid out by the card's own width, not the viewport's. On a tablet the
     // sidebar leaves ~450px, and a viewport breakpoint put the button on top
     // of the title.
     <section
       aria-labelledby="continue-heading"
-      className="@container rounded-3xl border border-border bg-card p-5 sm:p-8"
+      className="@container rounded-3xl p-5 shadow-sm ring-1 ring-inset ring-black/5 sm:p-8 dark:shadow-black/50 dark:inset-shadow-2xs dark:inset-shadow-white/10"
+      style={{ backgroundColor: pastel.background }}
     >
       <div className="flex flex-col gap-5 @xl:flex-row @xl:items-center @xl:gap-6">
       <div className="flex min-w-0 flex-1 items-center gap-4 sm:gap-6">
-        <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary sm:size-20">
+        <span
+          className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white/60 sm:size-20 dark:bg-white/10"
+          style={{ color: pastel.foreground }}
+        >
           <DynamicIcon
             name={session.activity.emoji_icon}
             className="size-7 sm:size-10"
@@ -207,16 +214,17 @@ const ContinueCard = ({
         </span>
 
         <div className="min-w-0">
-          <p className="text-sm font-medium text-muted-foreground">
+          <p className="text-sm font-medium text-foreground/70">
             Pick up where you left off
           </p>
           <h2
             id="continue-heading"
-            className="mt-1 text-xl leading-tight font-bold tracking-tight text-foreground sm:text-3xl"
+            className="mt-1 text-xl leading-tight font-bold tracking-tight sm:text-3xl"
+            style={{ color: pastel.foreground }}
           >
             {session.pattern_name ?? session.activity.title}
           </h2>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="mt-1 text-sm text-foreground/70">
             {activityTypeLabel(session.activity.activity_type)} ·{" "}
             {friendlyDate(session.created_at)}
           </p>
@@ -247,6 +255,8 @@ const RecentRow = ({
   disabled: boolean;
   onOpen: () => void;
 }) => {
+  const pastel = activityPastel(session.activity.id);
+
   return (
     <button
       type="button"
@@ -254,7 +264,10 @@ const RecentRow = ({
       disabled={disabled}
       className="flex min-h-16 w-full items-center gap-4 px-4 py-3 text-left transition-colors outline-none hover:bg-muted/60 focus-visible:bg-muted/60 disabled:cursor-default disabled:hover:bg-transparent sm:px-5"
     >
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+      <span
+        className="flex size-10 shrink-0 items-center justify-center rounded-xl"
+        style={{ backgroundColor: pastel.background, color: pastel.foreground }}
+      >
         <DynamicIcon
           name={session.activity.emoji_icon}
           className="size-5"

@@ -261,7 +261,7 @@ self.phoneme_extractor = PhonemeExtractorONNX()
 - **CSS**: Tailwind CSS v4 with oklch color space
 - **Color System**: CSS variables in `src/index.css`. What each one means and where it goes is in `DESIGN.md` at the repo root.
 - **Theme Support**: Light/dark mode via ThemeContext
-- **Patterns**: `DESIGN.md` is the visual authority ("Sound Boxes"). In short, flat surfaces with shadows only on things that float, one action color (Wizard Hat Violet), pastels only for results, rounded corners (16px cards and tiles, 24px big containers), and no gradients or hover scaling. `PRODUCT.md` has who the product serves. `.impeccable/design.json` is generated from `DESIGN.md`, so edit `DESIGN.md` rather than the JSON.
+- **Patterns**: `DESIGN.md` is the visual authority ("Sound Boxes"). In short, one action color (Wizard Hat Violet), a pastel for every activity (`activityPastel`), flat white surfaces with shadows only on things that float, on pastel activity cards and on marketing demo cards (which sit on a soft violet glow), rounded corners (16px cards and tiles, 24px big containers), and no gradient headline text or gradient buttons. `PRODUCT.md` has who the product serves. `.impeccable/design.json` is generated from `DESIGN.md`, so edit `DESIGN.md` rather than the JSON.
 
 ### WebSocket Message Types
 

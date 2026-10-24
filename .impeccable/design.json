@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-24T04:44:03.910Z",
+  "generatedAt": "2026-10-24T21:24:24.037Z",
   "title": "Design System: Word Wiz AI",
   "extensions": {
     "colorMeta": {
@@ -415,6 +415,16 @@
         "name": "frosted-bottom-nav",
         "value": "0 8px 32px oklch(0 0 0 / 0.10), 0 2px 8px oklch(0 0 0 / 0.06), inset 0 1px 0 oklch(1 0 0 / 0.75)",
         "purpose": "Floating mobile navigation pill over 72% white blurred 20px."
+      },
+      {
+        "name": "demo-card-float",
+        "value": "0 25px 50px -12px rgb(0 0 0 / 0.25)",
+        "purpose": "Marketing demo cards, over a blurred violet, pink and blue glow."
+      },
+      {
+        "name": "pastel-card-rest",
+        "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1), inset 0 0 0 1px rgb(0 0 0 / 0.05)",
+        "purpose": "Pastel activity cards at rest. They lift 2px on hover."
       }
     ],
     "motion": [
@@ -530,12 +540,12 @@
   ],
   "narrative": {
     "northStar": "Sound Boxes",
-    "overview": "A reading teacher draws one box for each sound in a word, and Word Wiz is built the same way. Words a child reads sit in soft, chunky boxes. The sounds inside a word sit in smaller boxes. Cards, chips and navigation rows are the same rounded box at different sizes. The page around them stays pale and quiet, so the boxes and the words inside them carry the whole screen.\n\nThe system is soft and chunky without being loud. Corners are generous, borders on reading tiles are a full 2px, and every control a child touches is at least 44px, with the mic at 96px. Surfaces are flat at rest. Depth is saved for things that actually float over the page. One violet, Wizard Hat Violet, means \"do this\", and the pastels never decorate. They only say how a sound or a pattern went.\n\nTwo layers sit on top of the boxes and stay in their lanes. The wizard-hat mascot appears at moments (listening, talking, celebrating) and holds still beside a sentence. The teacher's pen, handwriting and loose ink strokes, marks up marketing pages only, never the practice screen or anything a child reads. Gradient text, gradient buttons and pastel tints chosen by id are retired, and the older pages that still use them are being moved over.",
+    "overview": "A reading teacher draws one box for each sound in a word, and Word Wiz is built the same way. Words a child reads sit in soft, chunky boxes. The sounds inside a word sit in smaller boxes. Cards, chips and navigation rows are the same rounded box at different sizes. The page around them stays pale and quiet, so the boxes and the words inside them carry the whole screen.\n\nThe system is soft and chunky without being loud. Corners are generous, borders on reading tiles are a full 2px, and every control a child touches is at least 44px, with the mic at 96px. Surfaces are flat at rest. Depth is saved for things that actually float over the page. One violet, Wizard Hat Violet, means \"do this\". The pastels are where the personality lives. Every activity wears its own pastel on every screen it appears on, and on word tiles mint, yellow and pink say how a sound went.\n\nTwo layers sit on top of the boxes and stay in their lanes. The wizard-hat mascot appears at moments (listening, talking, celebrating) and holds still beside a sentence. The teacher's pen, handwriting and loose ink strokes, marks up marketing pages only, never the practice screen or anything a child reads. Gradient headline text and gradient buttons are retired, but soft color is welcome around them on marketing pages, like the violet glow behind each demo card and the colored icon and social tiles on About and Contact.",
     "keyCharacteristics": [
       "Every word and every sound lives in a rounded box.",
       "One action color, Wizard Hat Violet, on a pale morning-paper page.",
-      "Pastels carry meaning (read well, almost, practice this, keep going), never decoration.",
-      "Flat at rest, with shadows only on things that float.",
+      "Every activity wears its own pastel, and the same pastels mark read well, almost and practice this on word tiles.",
+      "White surfaces are flat at rest. Pastel activity cards rest with a soft shadow and lift on hover, and marketing demo cards float on a soft violet glow.",
       "Big type for anything a child reads, and big targets for anything a child taps.",
       "Poppins everywhere, with IPA set in fonts that have the glyphs."
     ],
@@ -546,8 +556,8 @@
         "section": "colors"
       },
       {
-        "name": "The Meaning-Only Pastel Rule",
-        "body": "A pastel always says how something went (read well, almost, practice this, keep going, try this). Pastel tints picked by id or for variety are left over from the old UI and are being removed.",
+        "name": "The Same Color Everywhere Rule",
+        "body": "An activity's pastel comes from its id through `activityPastel`, never picked by hand, so a story, class or assignment keeps one color on every screen it appears on.",
         "section": "colors"
       },
       {
@@ -577,7 +587,7 @@
       },
       {
         "name": "The Flat At Rest Rule",
-        "body": "A card, tile or panel that sits in the page has no drop shadow. If it doesn't float, it doesn't cast.",
+        "body": "A white card, tile or panel that sits in the page has no drop shadow. If it doesn't float, it doesn't cast. Pastel activity cards and marketing demo cards are the exceptions.",
         "section": "elevation"
       },
       {
@@ -595,7 +605,8 @@
       "Do put every word a child reads in its own word tile, at least 24px (36px from 768px) in Pencil Black.",
       "Do keep Wizard Hat Violet (oklch(0.54 0.16 280)) as the only fill for primary actions, the mic and links.",
       "Do pair every score color with its outline (none, dashed, solid) and a label.",
-      "Do keep surfaces flat at rest and separate them with tone and a 1px Box Line border.",
+      "Do give every activity, class and assignment its pastel from `activityPastel`.",
+      "Do keep white surfaces flat at rest and separate them with tone and a 1px Box Line border.",
       "Do give every touch target at least 44px, and the mic 96px.",
       "Do set IPA in Andika or Charis SIL.",
       "Do use Open line icons from `icons.tsx` at a 2.2px stroke, and 2.8px on kid screens.",
@@ -603,10 +614,10 @@
       "Do design both themes, using the dark-mode roles rather than inverting colors."
     ],
     "donts": [
-      "Don't use gradient text, gradient buttons or gradient backgrounds. They are retired, and About, Contact, Privacy, Login, SignUp and the trust badges still need moving off them.",
-      "Don't tint cards with a pastel picked by id or for variety. Pastels only report how something went.",
-      "Don't add drop shadows or hover lifts to cards that sit in the page.",
-      "Don't scale buttons or cards up on hover.",
+      "Don't use gradient headline text or gradient buttons. They are retired.",
+      "Don't strip the activity pastels to make a screen calmer. The color is the personality.",
+      "Don't add drop shadows or hover lifts to white cards that sit in the page.",
+      "Don't scale buttons or cards up on hover in the app. The colored tiles on About and Contact are the only things that grow on hover.",
       "Don't put teacher's-pen marks or handwriting on the practice screen, on forms, or on anything a child reads.",
       "Don't use Pen Ink as a fill, a button or a link color.",
       "Don't use Warning Red for scores. A word to practice is Practice Pink.",

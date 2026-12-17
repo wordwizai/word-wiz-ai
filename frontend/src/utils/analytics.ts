@@ -28,7 +28,7 @@ export const trackSignupClick = (
  * @param location - Where it happened (e.g. 'practice-words', 'article_final_cta', 'try_page')
  */
 export const trackTryEvent = (
-  event: 'try_link_click' | 'try_attempt' | 'try_completed',
+  event: 'try_link_click' | 'try_attempt' | 'try_completed' | 'try_share_click',
   pattern: string,
   location: string
 ) => {

@@ -432,7 +432,7 @@ const ComparisonPage: React.FC<ComparisonPageProps> = ({
               </Card>
 
               {/* Word Wiz AI */}
-              <Card className="border-2 border-primary shadow-lg">
+              <Card className="border-2 border-primary">
                 <CardHeader>
                   <div className="flex items-center justify-between mb-2">
                     <Badge variant="default">Recommended</Badge>

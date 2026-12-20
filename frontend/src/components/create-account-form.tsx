@@ -76,7 +76,7 @@ export function CreateAccountForm({
       className={cn("flex flex-col gap-6 max-w-sm w-full", className)}
       {...props}
     >
-      <Card className="rounded-2xl border-2 border-border shadow-lg">
+      <Card className="rounded-2xl">
         <CardHeader className="text-center pb-2">
           <CardTitle className="text-2xl font-bold">
             <h1>Create your account</h1>

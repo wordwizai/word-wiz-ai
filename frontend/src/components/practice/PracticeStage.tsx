@@ -150,7 +150,7 @@ const PracticeStage = ({
       <main className="flex flex-1 flex-col items-center justify-center gap-6 px-4 pt-2">
         <section
           aria-label="Sentence to read"
-          className="flex w-full max-w-4xl flex-col items-center gap-6 rounded-3xl bg-card p-5 shadow-sm ring-1 ring-border sm:p-8 md:p-10"
+          className="flex w-full max-w-4xl flex-col items-center gap-6 rounded-3xl bg-card p-5 ring-1 ring-border sm:p-8 md:p-10"
         >
           <WordBadgeRow
             wordArray={wordArray}
@@ -376,7 +376,7 @@ const ChoicePicker = ({
             onClick={() => onChoose(option.sentence)}
             className={cn(
               "flex min-h-20 items-center gap-4 rounded-2xl border-2 border-border bg-card p-4 text-left",
-              "transition-all duration-200 outline-none hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-lg",
+              "transition-all duration-200 outline-none hover:border-primary/50",
               "focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.98]",
             )}
           >

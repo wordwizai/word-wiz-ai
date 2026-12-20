@@ -46,22 +46,18 @@ const Privacy = () => {
 
       {/* Hero Section */}
       <motion.section
-        className="px-6 py-4 bg-gradient-to-br from-background to-purple-50/50 dark:to-primary/10"
+        className="px-6 py-4 bg-background"
         variants={fadeUpVariant}
         initial="hidden"
         animate="visible"
         transition={{ duration: 0.6 }}
       >
         <div className="max-w-4xl mx-auto text-center space-y-6">
-          <motion.div
-            className="w-24 h-24 bg-gradient-to-br from-primary/60 to-purple-300 rounded-3xl flex items-center justify-center shadow-2xl mx-auto mb-8"
-            whileHover={{ scale: 1.05, rotate: 5 }}
-            transition={{ type: "spring", stiffness: 300 }}
-          >
-            <Shield className="w-14 h-14 text-white" />
-          </motion.div>
+          <div className="w-24 h-24 bg-primary/10 rounded-3xl flex items-center justify-center mx-auto mb-8">
+            <Shield className="w-14 h-14 text-primary" />
+          </div>
           <motion.h1
-            className="text-4xl sm:text-5xl md:text-6xl font-bold bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent"
+            className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-foreground"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.8 }}
@@ -87,7 +83,7 @@ const Privacy = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <Card className="shadow-lg border-2">
+            <Card>
               <CardContent className="p-4 md:p-6">
                 <div className="prose prose-lg max-w-none">
                   <p className="text-foreground leading-relaxed">

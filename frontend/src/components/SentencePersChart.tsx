@@ -100,7 +100,7 @@ const SentencePersChart = ({
   return (
     <Card
       className={
-        "w-full gap-0 rounded-2xl py-0 shadow-xs " + className
+        "w-full gap-0 rounded-2xl py-0 " + className
       }
     >
       <CardHeader className="flex flex-col gap-1 px-5 pt-5 pb-0 sm:flex-row sm:items-center sm:justify-between">

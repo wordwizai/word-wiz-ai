@@ -99,7 +99,7 @@ const JoinClassDialog = ({
 
   if (showAsCard) {
     return (
-      <Card className="rounded-2xl bg-card border-2 border-border shadow-md">
+      <Card className="rounded-2xl bg-card border-2 border-border">
         <CardHeader className="p-4">
           <h2 className="text-lg font-bold text-foreground">Join a Class</h2>
           <p className="text-sm text-muted-foreground">

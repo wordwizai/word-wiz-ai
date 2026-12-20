@@ -111,7 +111,7 @@ ${name} (${email})`
             <MessageCircle className="w-14 h-14 text-white" />
           </motion.div>
           <motion.h1
-            className="text-4xl sm:text-5xl md:text-6xl font-bold bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent"
+            className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-foreground"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.8 }}

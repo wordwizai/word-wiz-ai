@@ -6,7 +6,7 @@ import { PEN_PATHS } from "./penPaths";
 /*
  * The teacher's-pen layer on the home page: hand-drawn marks and handwritten
  * notes in pen ink over the real product UI. The rules for using it live in
- * STYLE_GUIDELINES.md under "Handwriting (Teacher's Pen)".
+ * DESIGN.md (repo root) under "Teacher's Pen".
  *
  * A PenGroup starts everything inside it once it scrolls into view; each
  * stroke or note waits for its own `delay` (seconds) after that.

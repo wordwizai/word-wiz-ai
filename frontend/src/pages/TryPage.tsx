@@ -183,8 +183,8 @@ const TryIntro = ({
   count: number;
   onStart: () => void;
 }) => (
-  <main className="flex min-h-dvh items-center justify-center bg-gradient-to-br from-background to-purple-50/50 px-4 py-10">
-    <Card className="w-full max-w-lg rounded-3xl shadow-lg">
+  <main className="flex min-h-dvh items-center justify-center bg-background px-4 py-10">
+    <Card className="w-full max-w-lg rounded-3xl">
       <CardContent className="space-y-6 p-6 sm:p-8">
         <div className="flex items-center gap-3">
           <img src={wordWizIcon} alt="" className="size-10" />
@@ -244,6 +244,18 @@ const ENDING_COPY: Record<Ending, { heading: string; body: string }> = {
   },
 };
 
+// A parent who just watched it work is the best way to reach a teacher, and
+// one teacher brings a whole class. Opens the parent's own mail app with a
+// short note they can edit; nothing is sent by Word Wiz.
+const teacherShareHref = (pattern: PhonicsPattern) => {
+  const url = `https://wordwizai.com/try/${pattern.slug}`;
+  const subject = "A free reading tool we tried at home";
+  const body =
+    `Hi,\n\nWe tried Word Wiz AI at home. My child reads a sentence out loud and it shows which sounds they missed and what to fix. ` +
+    `It's free, and you can try three sentences without an account here: ${url}\n\nThought it might be useful for the class.`;
+  return `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+};
+
 const TryEnding = ({
   ending,
   pattern,
@@ -253,8 +265,8 @@ const TryEnding = ({
   pattern: PhonicsPattern;
   onRestart: () => void;
 }) => (
-  <main className="flex min-h-dvh items-center justify-center bg-gradient-to-br from-background to-purple-50/50 px-4 py-10">
-    <Card className="w-full max-w-lg rounded-3xl shadow-lg">
+  <main className="flex min-h-dvh items-center justify-center bg-background px-4 py-10">
+    <Card className="w-full max-w-lg rounded-3xl">
       <CardContent className="space-y-6 p-6 text-center sm:p-8">
         <img src={wordWizIcon} alt="" className="mx-auto size-14" />
         <h1 className="text-2xl font-bold text-foreground">
@@ -269,6 +281,15 @@ const TryEnding = ({
             Create a free account
           </Link>
         </Button>
+        {ending === "finished" && (
+          <a
+            href={teacherShareHref(pattern)}
+            onClick={() => trackTryEvent("try_share_click", pattern.slug, "try_ending")}
+            className="block text-sm font-semibold text-primary underline-offset-4 hover:underline"
+          >
+            Send this to your child's teacher
+          </a>
+        )}
         <div className="flex flex-col gap-2 text-sm sm:flex-row sm:justify-center sm:gap-6">
           {ending === "finished" && (
             <button

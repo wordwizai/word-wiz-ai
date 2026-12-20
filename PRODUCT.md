@@ -45,7 +45,6 @@ Most reading apps check whether a whole word was right. Word Wiz listens one lev
 - Scoring rules live in the backend and are mirrored in two places that design work touches. `WordBadge.tsx` colours words by PER on the practice screen, and the landing page sound sorter (`frontend/src/components/landing/soundSorter/model.ts`) acts out the same thresholds. A word is only corrected out loud when at least three of its sounds were wrong. Anything that shows scoring has to stay consistent with these.
 - Where a recording goes is part of the product. It goes to the Word Wiz server, which scores each sound, and to Deepgram for speech-to-text, which does not train on it. Google Cloud Text-to-Speech voices the feedback and never receives a recording. Word Wiz does not save recordings, keeps scores, and never sells data or uses it for advertising. A surface that asks for the microphone should say this in plain words.
 - Pages under `/practice` are skipped by the prerender step, so `/phonics` stays free for a public page.
-- **Open:** Bruce marked one more binding commitment on 2026-10-23 without naming it. It still has to be written down here.
 
 ## Brand Commitments
 

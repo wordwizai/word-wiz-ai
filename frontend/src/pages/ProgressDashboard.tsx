@@ -41,7 +41,7 @@ const ProgressDashboard = () => {
       />
 
       <section aria-label="Totals">
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border bg-border shadow-xs lg:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border bg-border lg:grid-cols-4">
           {tiles.map((tile) => (
             <div key={tile.label} className="bg-card px-5 py-5">
               <dt className="text-sm text-muted-foreground">{tile.label}</dt>

@@ -177,9 +177,11 @@ const LandingPage = () => {
                   </p>
                 )}
 
-                {/* Social proof */}
+                {/* Social proof: signup count as of Dec 2026. Keep it a
+                    floor ("380+") so it stays true as the number grows. */}
                 <p className="text-sm text-muted-foreground">
-                  Join us in our mission of improving reading skills with AI
+                  <span className="font-semibold text-foreground">380+ families and teachers</span>{" "}
+                  have signed up so far
                 </p>
               </motion.div>
 

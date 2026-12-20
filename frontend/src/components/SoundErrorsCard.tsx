@@ -55,7 +55,7 @@ const SoundErrorsCard = ({ errorType }: { errorType: ErrorType }) => {
   const { title, description } = COPY[errorType];
 
   return (
-    <div className="flex flex-col rounded-2xl border bg-card p-5 shadow-xs">
+    <div className="flex flex-col rounded-2xl border bg-card p-5">
       <h3 className="font-semibold text-foreground">{title}</h3>
       <p className="text-sm text-muted-foreground">{description}</p>
 

@@ -110,7 +110,7 @@ const StudentDetailView = ({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <Card className="gap-0 rounded-2xl py-0 shadow-xs">
+      <Card className="gap-0 rounded-2xl py-0">
         <div className="p-6">
           <Button
             variant="ghost"
@@ -149,7 +149,7 @@ const StudentDetailView = ({
       </Card>
 
       {/* Performance Overview */}
-      <Card className="gap-0 rounded-2xl py-0 shadow-xs">
+      <Card className="gap-0 rounded-2xl py-0">
         <div className="p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-bold text-foreground">
@@ -239,7 +239,7 @@ const StudentDetailView = ({
       <StudentPhonicsPath classId={classId} studentId={student.id} />
 
       {/* Recent Activity */}
-      <Card className="gap-0 rounded-2xl py-0 shadow-xs">
+      <Card className="gap-0 rounded-2xl py-0">
         <div className="p-6">
           <h2 className="text-lg font-bold text-foreground mb-4">
             Recent Activity
@@ -266,7 +266,7 @@ const StudentDetailView = ({
       </Card>
 
       {/* Problem Areas */}
-      <Card className="gap-0 rounded-2xl py-0 shadow-xs">
+      <Card className="gap-0 rounded-2xl py-0">
         <div className="p-6">
           <h2 className="text-lg font-bold text-foreground mb-4">
             Problem Areas
@@ -286,7 +286,7 @@ const StudentDetailView = ({
       </Card>
 
       {/* Teaching Recommendations */}
-      <Card className="gap-0 rounded-2xl py-0 shadow-xs">
+      <Card className="gap-0 rounded-2xl py-0">
         <div className="p-6">
           <h2 className="text-lg font-bold text-foreground mb-4">
             Teaching Recommendations

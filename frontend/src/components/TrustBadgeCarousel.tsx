@@ -35,11 +35,7 @@ const TRUST_BADGES = [
 
 const TrustBadgeCarousel = () => {
   return (
-    <div className="relative w-full overflow-hidden">
-      {/* Fade gradients on edges */}
-      <div className="trust-badge-fade absolute left-0 top-0 bottom-0 w-12 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-      <div className="trust-badge-fade absolute right-0 top-0 bottom-0 w-12 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
-      
+    <div className="trust-badge-track w-full overflow-hidden">
       <div className="flex gap-3 py-2 px-4 overflow-hidden">
         {/* Animate continuously with CSS */}
         <div className="flex gap-3 animate-scroll-left">
@@ -79,6 +75,12 @@ const TrustBadgeCarousel = () => {
           animation: scroll-left 20s linear infinite;
         }
         
+        /* Fade the badges themselves at both edges, so no colour is painted
+           over whatever section sits behind them */
+        .trust-badge-track {
+          mask-image: linear-gradient(to right, transparent, black 3rem, black calc(100% - 3rem), transparent);
+        }
+
         .animate-scroll-left:hover {
           animation-play-state: paused;
         }
@@ -95,9 +97,11 @@ const TrustBadgeCarousel = () => {
             white-space: normal;
             flex-shrink: 1;
           }
-          .trust-badge-copy,
-          .trust-badge-fade {
+          .trust-badge-copy {
             display: none;
+          }
+          .trust-badge-track {
+            mask-image: none;
           }
         }
       `}</style>

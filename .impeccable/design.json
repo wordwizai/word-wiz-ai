@@ -1,0 +1,628 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-24T21:24:24.037Z",
+  "title": "Design System: Word Wiz AI",
+  "extensions": {
+    "colorMeta": {
+      "wizard-hat-violet": {
+        "role": "primary",
+        "displayName": "Wizard Hat Violet",
+        "canonical": "oklch(0.54 0.16 280)",
+        "tonalRamp": [
+          "oklch(0.15 0.064 280)",
+          "oklch(0.26 0.104 280)",
+          "oklch(0.38 0.136 280)",
+          "oklch(0.5 0.16 280)",
+          "oklch(0.62 0.16 280)",
+          "oklch(0.74 0.128 280)",
+          "oklch(0.85 0.08 280)",
+          "oklch(0.95 0.032 280)"
+        ]
+      },
+      "chalk-white": {
+        "role": "primary",
+        "displayName": "Chalk White",
+        "canonical": "oklch(0.985 0 0)",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.26 0 0)",
+          "oklch(0.38 0 0)",
+          "oklch(0.5 0 0)",
+          "oklch(0.62 0 0)",
+          "oklch(0.74 0 0)",
+          "oklch(0.85 0 0)",
+          "oklch(0.95 0 0)"
+        ]
+      },
+      "pen-ink": {
+        "role": "secondary",
+        "displayName": "Pen Ink",
+        "canonical": "oklch(0.5 0.19 282)",
+        "tonalRamp": [
+          "oklch(0.15 0.076 282)",
+          "oklch(0.26 0.124 282)",
+          "oklch(0.38 0.162 282)",
+          "oklch(0.5 0.19 282)",
+          "oklch(0.62 0.19 282)",
+          "oklch(0.74 0.152 282)",
+          "oklch(0.85 0.095 282)",
+          "oklch(0.95 0.038 282)"
+        ]
+      },
+      "read-well-mint": {
+        "role": "tertiary",
+        "displayName": "Read Well Mint",
+        "canonical": "oklch(0.96 0.045 166)",
+        "tonalRamp": [
+          "oklch(0.15 0.04 166)",
+          "oklch(0.26 0.065 166)",
+          "oklch(0.38 0.085 166)",
+          "oklch(0.5 0.1 166)",
+          "oklch(0.62 0.1 166)",
+          "oklch(0.74 0.08 166)",
+          "oklch(0.85 0.05 166)",
+          "oklch(0.95 0.02 166)"
+        ]
+      },
+      "read-well-mint-ink": {
+        "role": "tertiary",
+        "displayName": "Read Well Mint Ink",
+        "canonical": "oklch(0.41 0.07 170)",
+        "tonalRamp": [
+          "oklch(0.15 0.04 166)",
+          "oklch(0.26 0.065 166)",
+          "oklch(0.38 0.085 166)",
+          "oklch(0.5 0.1 166)",
+          "oklch(0.62 0.1 166)",
+          "oklch(0.74 0.08 166)",
+          "oklch(0.85 0.05 166)",
+          "oklch(0.95 0.02 166)"
+        ]
+      },
+      "almost-yellow": {
+        "role": "tertiary",
+        "displayName": "Almost Yellow",
+        "canonical": "oklch(0.96 0.05 95)",
+        "tonalRamp": [
+          "oklch(0.15 0.048 85)",
+          "oklch(0.26 0.078 85)",
+          "oklch(0.38 0.102 85)",
+          "oklch(0.5 0.12 85)",
+          "oklch(0.62 0.12 85)",
+          "oklch(0.74 0.096 85)",
+          "oklch(0.85 0.06 85)",
+          "oklch(0.95 0.024 85)"
+        ]
+      },
+      "almost-yellow-ink": {
+        "role": "tertiary",
+        "displayName": "Almost Yellow Ink",
+        "canonical": "oklch(0.47 0.1 65)",
+        "tonalRamp": [
+          "oklch(0.15 0.048 85)",
+          "oklch(0.26 0.078 85)",
+          "oklch(0.38 0.102 85)",
+          "oklch(0.5 0.12 85)",
+          "oklch(0.62 0.12 85)",
+          "oklch(0.74 0.096 85)",
+          "oklch(0.85 0.06 85)",
+          "oklch(0.95 0.024 85)"
+        ]
+      },
+      "practice-pink": {
+        "role": "tertiary",
+        "displayName": "Practice Pink",
+        "canonical": "oklch(0.95 0.025 343)",
+        "tonalRamp": [
+          "oklch(0.15 0.048 355)",
+          "oklch(0.26 0.078 355)",
+          "oklch(0.38 0.102 355)",
+          "oklch(0.5 0.12 355)",
+          "oklch(0.62 0.12 355)",
+          "oklch(0.74 0.096 355)",
+          "oklch(0.85 0.06 355)",
+          "oklch(0.95 0.024 355)"
+        ]
+      },
+      "practice-pink-ink": {
+        "role": "tertiary",
+        "displayName": "Practice Pink Ink",
+        "canonical": "oklch(0.38 0.13 5)",
+        "tonalRamp": [
+          "oklch(0.15 0.048 355)",
+          "oklch(0.26 0.078 355)",
+          "oklch(0.38 0.102 355)",
+          "oklch(0.5 0.12 355)",
+          "oklch(0.62 0.12 355)",
+          "oklch(0.74 0.096 355)",
+          "oklch(0.85 0.06 355)",
+          "oklch(0.95 0.024 355)"
+        ]
+      },
+      "keep-going-blue": {
+        "role": "tertiary",
+        "displayName": "Keep Going Blue",
+        "canonical": "oklch(0.95 0.025 237)",
+        "tonalRamp": [
+          "oklch(0.15 0.048 255)",
+          "oklch(0.26 0.078 255)",
+          "oklch(0.38 0.102 255)",
+          "oklch(0.5 0.12 255)",
+          "oklch(0.62 0.12 255)",
+          "oklch(0.74 0.096 255)",
+          "oklch(0.85 0.06 255)",
+          "oklch(0.95 0.024 255)"
+        ]
+      },
+      "keep-going-blue-ink": {
+        "role": "tertiary",
+        "displayName": "Keep Going Blue Ink",
+        "canonical": "oklch(0.38 0.14 265)",
+        "tonalRamp": [
+          "oklch(0.15 0.048 255)",
+          "oklch(0.26 0.078 255)",
+          "oklch(0.38 0.102 255)",
+          "oklch(0.5 0.12 255)",
+          "oklch(0.62 0.12 255)",
+          "oklch(0.74 0.096 255)",
+          "oklch(0.85 0.06 255)",
+          "oklch(0.95 0.024 255)"
+        ]
+      },
+      "try-this-orange": {
+        "role": "tertiary",
+        "displayName": "Try This Orange",
+        "canonical": "oklch(0.95 0.04 75)",
+        "tonalRamp": [
+          "oklch(0.15 0.052 50)",
+          "oklch(0.26 0.085 50)",
+          "oklch(0.38 0.111 50)",
+          "oklch(0.5 0.13 50)",
+          "oklch(0.62 0.13 50)",
+          "oklch(0.74 0.104 50)",
+          "oklch(0.85 0.065 50)",
+          "oklch(0.95 0.026 50)"
+        ]
+      },
+      "try-this-orange-ink": {
+        "role": "tertiary",
+        "displayName": "Try This Orange Ink",
+        "canonical": "oklch(0.47 0.13 40)",
+        "tonalRamp": [
+          "oklch(0.15 0.052 50)",
+          "oklch(0.26 0.085 50)",
+          "oklch(0.38 0.111 50)",
+          "oklch(0.5 0.13 50)",
+          "oklch(0.62 0.13 50)",
+          "oklch(0.74 0.104 50)",
+          "oklch(0.85 0.065 50)",
+          "oklch(0.95 0.026 50)"
+        ]
+      },
+      "morning-paper": {
+        "role": "neutral",
+        "displayName": "Morning Paper",
+        "canonical": "oklch(0.99 0.005 240)",
+        "tonalRamp": [
+          "oklch(0.15 0.008 240)",
+          "oklch(0.26 0.013 240)",
+          "oklch(0.38 0.017 240)",
+          "oklch(0.5 0.02 240)",
+          "oklch(0.62 0.02 240)",
+          "oklch(0.74 0.016 240)",
+          "oklch(0.85 0.01 240)",
+          "oklch(0.95 0.004 240)"
+        ]
+      },
+      "card-white": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "canonical": "oklch(1 0 0)",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.26 0 0)",
+          "oklch(0.38 0 0)",
+          "oklch(0.5 0 0)",
+          "oklch(0.62 0 0)",
+          "oklch(0.74 0 0)",
+          "oklch(0.85 0 0)",
+          "oklch(0.95 0 0)"
+        ]
+      },
+      "pencil-black": {
+        "role": "neutral",
+        "displayName": "Pencil Black",
+        "canonical": "oklch(0.145 0 0)",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.26 0 0)",
+          "oklch(0.38 0 0)",
+          "oklch(0.5 0 0)",
+          "oklch(0.62 0 0)",
+          "oklch(0.74 0 0)",
+          "oklch(0.85 0 0)",
+          "oklch(0.95 0 0)"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "oklch(0.52 0 0)",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.26 0 0)",
+          "oklch(0.38 0 0)",
+          "oklch(0.5 0 0)",
+          "oklch(0.62 0 0)",
+          "oklch(0.74 0 0)",
+          "oklch(0.85 0 0)",
+          "oklch(0.95 0 0)"
+        ]
+      },
+      "cloud": {
+        "role": "neutral",
+        "displayName": "Cloud",
+        "canonical": "oklch(0.97 0.02 240)",
+        "tonalRamp": [
+          "oklch(0.15 0.008 240)",
+          "oklch(0.26 0.013 240)",
+          "oklch(0.38 0.017 240)",
+          "oklch(0.5 0.02 240)",
+          "oklch(0.62 0.02 240)",
+          "oklch(0.74 0.016 240)",
+          "oklch(0.85 0.01 240)",
+          "oklch(0.95 0.004 240)"
+        ]
+      },
+      "box-line": {
+        "role": "neutral",
+        "displayName": "Box Line",
+        "canonical": "oklch(0.92 0.02 240)",
+        "tonalRamp": [
+          "oklch(0.15 0.008 240)",
+          "oklch(0.26 0.013 240)",
+          "oklch(0.38 0.017 240)",
+          "oklch(0.5 0.02 240)",
+          "oklch(0.62 0.02 240)",
+          "oklch(0.74 0.016 240)",
+          "oklch(0.85 0.01 240)",
+          "oklch(0.95 0.004 240)"
+        ]
+      },
+      "sidebar-paper": {
+        "role": "neutral",
+        "displayName": "Sidebar Paper",
+        "canonical": "oklch(0.98 0.01 240)",
+        "tonalRamp": [
+          "oklch(0.15 0.008 240)",
+          "oklch(0.26 0.013 240)",
+          "oklch(0.38 0.017 240)",
+          "oklch(0.5 0.02 240)",
+          "oklch(0.62 0.02 240)",
+          "oklch(0.74 0.016 240)",
+          "oklch(0.85 0.01 240)",
+          "oklch(0.95 0.004 240)"
+        ]
+      },
+      "lavender-wash": {
+        "role": "neutral",
+        "displayName": "Lavender Wash",
+        "canonical": "oklch(0.95 0.05 280)",
+        "tonalRamp": [
+          "oklch(0.15 0.064 280)",
+          "oklch(0.26 0.104 280)",
+          "oklch(0.38 0.136 280)",
+          "oklch(0.5 0.16 280)",
+          "oklch(0.62 0.16 280)",
+          "oklch(0.74 0.128 280)",
+          "oklch(0.85 0.08 280)",
+          "oklch(0.95 0.032 280)"
+        ]
+      },
+      "warning-red": {
+        "role": "neutral",
+        "displayName": "Warning Red",
+        "canonical": "oklch(0.577 0.245 27.325)",
+        "tonalRamp": [
+          "oklch(0.15 0.098 27)",
+          "oklch(0.26 0.159 27)",
+          "oklch(0.38 0.208 27)",
+          "oklch(0.5 0.245 27)",
+          "oklch(0.62 0.245 27)",
+          "oklch(0.74 0.196 27)",
+          "oklch(0.85 0.122 27)",
+          "oklch(0.95 0.049 27)"
+        ]
+      },
+      "chart-teal": {
+        "role": "neutral",
+        "displayName": "Chart Teal",
+        "canonical": "oklch(0.6 0.118 184.704)",
+        "tonalRamp": [
+          "oklch(0.15 0.047 185)",
+          "oklch(0.26 0.077 185)",
+          "oklch(0.38 0.1 185)",
+          "oklch(0.5 0.118 185)",
+          "oklch(0.62 0.118 185)",
+          "oklch(0.74 0.094 185)",
+          "oklch(0.85 0.059 185)",
+          "oklch(0.95 0.024 185)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The home page hero headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Two-line marketing section titles, second line in Wizard Hat Violet."
+      },
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "The one h1 at the top of each signed-in page."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headers inside app pages."
+      },
+      "card-title": {
+        "displayName": "Card Title",
+        "purpose": "Activity and content card titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, never under 16px."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The Graphite paragraph under a headline."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, nav rows, form labels."
+      },
+      "eyebrow": {
+        "displayName": "Eyebrow",
+        "purpose": "The kind-of-thing line above a card title."
+      },
+      "reading": {
+        "displayName": "Reading",
+        "purpose": "Words a child reads aloud, inside word tiles. 24px on phones, 36px from 768px."
+      },
+      "ipa": {
+        "displayName": "IPA",
+        "purpose": "Phoneme labels. Andika beside sans text, Charis SIL as fallback."
+      },
+      "hand": {
+        "displayName": "Hand",
+        "purpose": "Teacher's-pen notes on marketing pages only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "floating-control",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "The mic button. Recording adds an 8px Wizard Hat Violet ring at 20%."
+      },
+      {
+        "name": "frosted-navbar",
+        "value": "0 4px 30px oklch(0.54 0.16 280 / 0.12), inset 0 -1px 0 oklch(0.54 0.16 280 / 0.10), inset 0 1px 0 oklch(1 0 0 / 0.85)",
+        "purpose": "Sticky marketing navbar over a 72% lavender-tinted background blurred 24px."
+      },
+      {
+        "name": "frosted-bottom-nav",
+        "value": "0 8px 32px oklch(0 0 0 / 0.10), 0 2px 8px oklch(0 0 0 / 0.06), inset 0 1px 0 oklch(1 0 0 / 0.75)",
+        "purpose": "Floating mobile navigation pill over 72% white blurred 20px."
+      },
+      {
+        "name": "demo-card-float",
+        "value": "0 25px 50px -12px rgb(0 0 0 / 0.25)",
+        "purpose": "Marketing demo cards, over a blurred violet, pink and blue glow."
+      },
+      {
+        "name": "pastel-card-rest",
+        "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1), inset 0 0 0 1px rgb(0 0 0 / 0.05)",
+        "purpose": "Pastel activity cards at rest. They lift 2px on hover."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-change",
+        "value": "200ms ease",
+        "purpose": "Buttons, cards, nav rows, the mic."
+      },
+      {
+        "name": "score-reveal",
+        "value": "300ms ease, 80ms stagger per word",
+        "purpose": "Word tiles taking their score color and outline, sweeping left to right."
+      },
+      {
+        "name": "sound-tile-spring",
+        "value": "spring(stiffness 120, damping 9), 80ms stagger",
+        "purpose": "Sound tiles opening out of a word."
+      },
+      {
+        "name": "pen-stroke",
+        "value": "ease-in-out, 0.3s to 0.9s by length",
+        "purpose": "Teacher's-pen marks drawing themselves on scroll. Already drawn with Reduce Motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action color. Solid Wizard Hat Violet, no gradient, no hover scale.",
+      "html": "<button class=\"ds-btn-primary\">Keep reading <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.1 12h0.01M8.3 12H19.9M14.3 6.4L19.9 12L14.3 17.6\"/></svg></button>",
+      "css": ".ds-btn-primary { font-family: Poppins, sans-serif; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: none; border-radius: 10px; background: var(--primary, oklch(0.54 0.16 280)); color: var(--primary-foreground, oklch(0.985 0 0)); font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color 150ms, box-shadow 150ms; } .ds-btn-primary:hover { background: oklch(0.54 0.16 280 / 0.9); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px oklch(0.54 0.16 280 / 0.5); }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary actions next to a primary button.",
+      "html": "<button class=\"ds-btn-outline\">Create Account</button>",
+      "css": ".ds-btn-outline { font-family: Poppins, sans-serif; min-height: 44px; padding: 8px 16px; border: 1px solid var(--border, oklch(0.92 0.02 240)); border-radius: 10px; background: var(--background, oklch(0.99 0.005 240)); color: var(--foreground, oklch(0.145 0 0)); font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color 150ms, box-shadow 150ms; } .ds-btn-outline:hover { background: oklch(0.97 0.02 240 / 0.5); } .ds-btn-outline:focus-visible { outline: none; box-shadow: 0 0 0 3px oklch(0.54 0.16 280 / 0.5); }"
+    },
+    {
+      "name": "Mic Button",
+      "kind": "custom",
+      "refersTo": "mic-button",
+      "description": "96px record control under the sentence. One of the few things allowed a shadow.",
+      "html": "<button class=\"ds-mic\" aria-label=\"Start reading out loud\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 6.6V11C15 12.7 13.7 14 12 14C10.3 14 9 12.7 9 11V6C9 4.3 10.3 3 12 3C12.2 3 12.35 3.02 12.52 3.05M4.9 10.8C4.9 14.9 8.1 18.2 12 18.2C15.9 18.2 19.1 14.9 19.1 10.8M12 18.2V20.8M8.6 20.8H15.4\"/></svg></button>",
+      "css": ".ds-mic { width: 96px; height: 96px; display: inline-flex; align-items: center; justify-content: center; border: none; border-radius: 9999px; background: var(--primary, oklch(0.54 0.16 280)); color: var(--primary-foreground, oklch(0.985 0 0)); box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); cursor: pointer; transition: background-color 200ms, transform 200ms, box-shadow 200ms; } .ds-mic:hover { background: oklch(0.54 0.16 280 / 0.9); } .ds-mic:active { transform: scale(0.95); } .ds-mic:focus-visible { outline: none; box-shadow: 0 0 0 4px oklch(0.54 0.16 280 / 0.5); }"
+    },
+    {
+      "name": "Word Tiles",
+      "kind": "custom",
+      "refersTo": "word-tile",
+      "description": "Each word a child reads in its own box. Scores add a color and an outline (none, dashed, solid).",
+      "html": "<div class=\"ds-words\"><button class=\"ds-word\">The</button><button class=\"ds-word ds-word-good\">cat</button><button class=\"ds-word ds-word-close\">sat</button><button class=\"ds-word ds-word-practice\">down</button></div>",
+      "css": ".ds-words { display: flex; flex-wrap: wrap; gap: 12px; } .ds-word { font-family: Poppins, sans-serif; padding: 8px 16px; border: 2px solid var(--border, oklch(0.92 0.02 240)); border-radius: 16px; background: var(--card, oklch(1 0 0)); color: var(--foreground, oklch(0.145 0 0)); font-size: 36px; font-weight: 500; line-height: 1.25; cursor: pointer; transition: background-color 300ms, color 300ms, border-color 300ms, translate 300ms; } .ds-word:hover { translate: 0 -2px; } .ds-word:focus-visible { outline: none; box-shadow: 0 0 0 3px oklch(0.54 0.16 280 / 0.5); } .ds-word-good { background: var(--pastel-mint, #d1fae5); color: var(--pastel-mint-foreground, #1a5d4a); border-color: transparent; } .ds-word-close { background: var(--pastel-yellow, #fef3c7); color: var(--pastel-yellow-foreground, #854d0e); border: 2px dashed var(--pastel-yellow-foreground, #854d0e); } .ds-word-practice { background: var(--pastel-pink, #fce7f3); color: var(--pastel-pink-foreground, #8b1a3a); border-color: var(--pastel-pink-foreground, #8b1a3a); }"
+    },
+    {
+      "name": "Sound Boxes",
+      "kind": "custom",
+      "refersTo": "word-tile-practice",
+      "description": "A word opened into its sounds, with IPA beneath and the slipped sound marked.",
+      "html": "<div class=\"ds-sounds\"><span class=\"ds-sound\">b<small>/b/</small></span><span class=\"ds-sound\">r<small>/r/</small></span><span class=\"ds-sound ds-sound-miss\">ow<small>/aʊ/</small></span><span class=\"ds-sound\">n<small>/n/</small></span></div>",
+      "css": ".ds-sounds { display: inline-flex; gap: 4px; } .ds-sound { font-family: Poppins, sans-serif; display: inline-flex; flex-direction: column; align-items: center; min-width: 40px; padding: 4px 8px; border: 2px solid transparent; border-radius: 12px; background: var(--pastel-mint, #d1fae5); color: var(--pastel-mint-foreground, #1a5d4a); font-size: 24px; font-weight: 500; } .ds-sound small { font-family: Andika, \"Charis SIL\", sans-serif; font-size: 13px; font-weight: 400; color: var(--muted-foreground, oklch(0.52 0 0)); } .ds-sound-miss { background: var(--pastel-pink, #fce7f3); color: var(--pastel-pink-foreground, #8b1a3a); border-color: var(--pastel-pink-foreground, #8b1a3a); } .ds-sound-miss small { color: var(--pastel-pink-foreground, #8b1a3a); font-weight: 700; }"
+    },
+    {
+      "name": "Status Chips",
+      "kind": "chip",
+      "refersTo": "status-chip",
+      "description": "Read-only pattern status. Pastel always means a result.",
+      "html": "<div class=\"ds-chips\"><span class=\"ds-chip ds-chip-got\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.6 12.8L9.2 17.4L16.4 9.77M19.28 6.71h0.01\"/></svg> Got it</span><span class=\"ds-chip ds-chip-again\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.52 13.32h0.01M6.35 17.09A7.6 7.6 0 1 0 12 4.4C9.9 4.4 7.9 5.2 6.5 6.6L4.6 8.5M4.6 4.2V8.6H9\"/></svg> Try again</span><span class=\"ds-chip ds-chip-going\">Keep going</span><span class=\"ds-chip\">New</span></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { font-family: Poppins, sans-serif; display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 9999px; background: var(--muted, oklch(0.97 0.02 240)); color: var(--muted-foreground, oklch(0.52 0 0)); font-size: 12px; font-weight: 500; white-space: nowrap; } .ds-chip-got { background: var(--pastel-mint, #d1fae5); color: var(--pastel-mint-foreground, #1a5d4a); } .ds-chip-again { background: var(--pastel-yellow, #fef3c7); color: var(--pastel-yellow-foreground, #854d0e); } .ds-chip-going { background: var(--pastel-blue, #e0f2fe); color: var(--pastel-blue-foreground, #1e3a8a); }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Flat at rest. Tone and a 1px border separate it from the page.",
+      "html": "<div class=\"ds-card\"><span class=\"ds-card-eyebrow\">Story</span><h3 class=\"ds-card-title\">Goldilocks and the Three Bears</h3><p class=\"ds-card-text\">Goldilocks walks into an empty house and tries everything inside.</p><span class=\"ds-card-link\">Start <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.1 12h0.01M8.3 12H19.9M14.3 6.4L19.9 12L14.3 17.6\"/></svg></span></div>",
+      "css": ".ds-card { font-family: Poppins, sans-serif; display: flex; flex-direction: column; max-width: 300px; padding: 20px; border: 1px solid var(--border, oklch(0.92 0.02 240)); border-radius: 16px; background: var(--card, oklch(1 0 0)); color: var(--foreground, oklch(0.145 0 0)); transition: border-color 200ms; } .ds-card:hover { border-color: oklch(0.54 0.16 280 / 0.4); } .ds-card-eyebrow { font-size: 12px; font-weight: 500; color: var(--muted-foreground, oklch(0.52 0 0)); } .ds-card-title { margin: 2px 0 0; font-size: 18px; font-weight: 600; line-height: 1.375; } .ds-card-text { margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted-foreground, oklch(0.52 0 0)); } .ds-card-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 20px; font-size: 14px; font-weight: 600; color: var(--primary, oklch(0.54 0.16 280)); }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "1px border, 10px corners, violet focus ring.",
+      "html": "<label class=\"ds-field\"><span>Email</span><input class=\"ds-input\" type=\"email\" placeholder=\"you@example.com\"></label>",
+      "css": ".ds-field { font-family: Poppins, sans-serif; display: flex; flex-direction: column; gap: 8px; max-width: 320px; font-size: 14px; font-weight: 500; color: var(--foreground, oklch(0.145 0 0)); } .ds-input { font-family: Poppins, sans-serif; height: 36px; padding: 4px 12px; border: 1px solid var(--input, oklch(0.92 0.02 240)); border-radius: 10px; background: transparent; color: var(--foreground, oklch(0.145 0 0)); font-size: 16px; transition: border-color 150ms, box-shadow 150ms; } .ds-input::placeholder { color: var(--muted-foreground, oklch(0.52 0 0)); } .ds-input:focus-visible { outline: none; border-color: var(--primary, oklch(0.54 0.16 280)); box-shadow: 0 0 0 3px oklch(0.54 0.16 280 / 0.5); }"
+    },
+    {
+      "name": "Sidebar Navigation",
+      "kind": "nav",
+      "refersTo": "nav-row-active",
+      "description": "44px rows, Lavender Wash for the active page, its icon in Wizard Hat Violet.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-row ds-nav-active\" href=\"#\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 10.2L11.3 4.2C11.7 3.9 12.3 3.9 12.7 4.2L13.2 4.6M16.5 7.3L20 10.2M18.5 9.4V19C18.5 19.6 18 20 17.5 20H6.5C5.9 20 5.5 19.6 5.5 19V9.4M10 20V15.5C10 14.4 10.9 13.5 12 13.5C13.1 13.5 14 14.4 14 15.5V20\"/></svg> Dashboard</a><a class=\"ds-nav-row\" href=\"#\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 6.6C10 5.2 7.3 4.6 3.6 4.8V17.8C7.3 17.6 10 18.2 12 19.6M12 6.6V19.6M12 19.6C14 18.2 16.7 17.6 20.4 17.8V11.2M20.4 7V4.8C16.7 4.6 14 5.2 12 6.6\"/></svg> Practice</a><a class=\"ds-nav-row\" href=\"#\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.8 3.8V17.2C3.8 18.9 5.1 20.2 6.8 20.2H20.2M8.4 16V12M12.6 16V6.2M16.8 16V10.4M16.8 6.2h0.01\"/></svg> Progress</a></nav>",
+      "css": ".ds-nav { font-family: Poppins, sans-serif; display: flex; flex-direction: column; gap: 4px; width: 232px; padding: 12px; background: var(--sidebar, oklch(0.98 0.01 240)); } .ds-nav-row { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 16px; color: var(--muted-foreground, oklch(0.52 0 0)); font-size: 14px; font-weight: 500; text-decoration: none; transition: background-color 150ms, color 150ms; } .ds-nav-row:hover { background: var(--muted, oklch(0.97 0.02 240)); color: var(--foreground, oklch(0.145 0 0)); } .ds-nav-row:focus-visible { outline: none; box-shadow: 0 0 0 3px oklch(0.54 0.16 280 / 0.5); } .ds-nav-active { background: var(--sidebar-accent, oklch(0.95 0.05 280)); color: var(--foreground, oklch(0.145 0 0)); } .ds-nav-active svg { color: var(--primary, oklch(0.54 0.16 280)); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Sound Boxes",
+    "overview": "A reading teacher draws one box for each sound in a word, and Word Wiz is built the same way. Words a child reads sit in soft, chunky boxes. The sounds inside a word sit in smaller boxes. Cards, chips and navigation rows are the same rounded box at different sizes. The page around them stays pale and quiet, so the boxes and the words inside them carry the whole screen.\n\nThe system is soft and chunky without being loud. Corners are generous, borders on reading tiles are a full 2px, and every control a child touches is at least 44px, with the mic at 96px. Surfaces are flat at rest. Depth is saved for things that actually float over the page. One violet, Wizard Hat Violet, means \"do this\". The pastels are where the personality lives. Every activity wears its own pastel on every screen it appears on, and on word tiles mint, yellow and pink say how a sound went.\n\nTwo layers sit on top of the boxes and stay in their lanes. The wizard-hat mascot appears at moments (listening, talking, celebrating) and holds still beside a sentence. The teacher's pen, handwriting and loose ink strokes, marks up marketing pages only, never the practice screen or anything a child reads. Gradient headline text and gradient buttons are retired, but soft color is welcome around them on marketing pages, like the violet glow behind each demo card and the colored icon and social tiles on About and Contact.",
+    "keyCharacteristics": [
+      "Every word and every sound lives in a rounded box.",
+      "One action color, Wizard Hat Violet, on a pale morning-paper page.",
+      "Every activity wears its own pastel, and the same pastels mark read well, almost and practice this on word tiles.",
+      "White surfaces are flat at rest. Pastel activity cards rest with a soft shadow and lift on hover, and marketing demo cards float on a soft violet glow.",
+      "Big type for anything a child reads, and big targets for anything a child taps.",
+      "Poppins everywhere, with IPA set in fonts that have the glyphs."
+    ],
+    "rules": [
+      {
+        "name": "The One Voice Rule",
+        "body": "Wizard Hat Violet is the only color that means \"act here\". Nothing else is filled violet, and no second accent competes with it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Same Color Everywhere Rule",
+        "body": "An activity's pastel comes from its id through `activityPastel`, never picked by hand, so a story, class or assignment keeps one color on every screen it appears on.",
+        "section": "colors"
+      },
+      {
+        "name": "The Never Color Alone Rule",
+        "body": "Every score also changes its outline (none for read well, dashed for almost, solid for practice) and carries a spoken or written label, so no child has to tell red from green.",
+        "section": "colors"
+      },
+      {
+        "name": "The Pen Ink Rule",
+        "body": "Pen Ink is never a fill, a button or a link color. It only draws.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Poppins sets everything except IPA and the teacher's pen. No third UI font.",
+        "section": "typography"
+      },
+      {
+        "name": "The IPA Glyph Rule",
+        "body": "IPA is always set in Andika or Charis SIL, never in Poppins or the pen font, since they lack the glyphs.",
+        "section": "typography"
+      },
+      {
+        "name": "The Big Words Rule",
+        "body": "Any word a child is asked to read is at least 24px (36px from 768px up), weight 500, in Pencil Black.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat At Rest Rule",
+        "body": "A white card, tile or panel that sits in the page has no drop shadow. If it doesn't float, it doesn't cast. Pastel activity cards and marketing demo cards are the exceptions.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Box Rule",
+        "body": "Content goes in a rounded rectangle. Circles are for the mic and its help button, avatars and pills, nothing else.",
+        "section": "shapes"
+      },
+      {
+        "name": "The One Break Rule",
+        "body": "Every icon has exactly one break. A new icon is drawn on the icon canvas first, then added to `icons.tsx`.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do put every word a child reads in its own word tile, at least 24px (36px from 768px) in Pencil Black.",
+      "Do keep Wizard Hat Violet (oklch(0.54 0.16 280)) as the only fill for primary actions, the mic and links.",
+      "Do pair every score color with its outline (none, dashed, solid) and a label.",
+      "Do give every activity, class and assignment its pastel from `activityPastel`.",
+      "Do keep white surfaces flat at rest and separate them with tone and a 1px Box Line border.",
+      "Do give every touch target at least 44px, and the mic 96px.",
+      "Do set IPA in Andika or Charis SIL.",
+      "Do use Open line icons from `icons.tsx` at a 2.2px stroke, and 2.8px on kid screens.",
+      "Do honor Reduce Motion everywhere, and keep motion tied to a moment (recording, feedback, a new result).",
+      "Do design both themes, using the dark-mode roles rather than inverting colors."
+    ],
+    "donts": [
+      "Don't use gradient headline text or gradient buttons. They are retired.",
+      "Don't strip the activity pastels to make a screen calmer. The color is the personality.",
+      "Don't add drop shadows or hover lifts to white cards that sit in the page.",
+      "Don't scale buttons or cards up on hover in the app. The colored tiles on About and Contact are the only things that grow on hover.",
+      "Don't put teacher's-pen marks or handwriting on the practice screen, on forms, or on anything a child reads.",
+      "Don't use Pen Ink as a fill, a button or a link color.",
+      "Don't use Warning Red for scores. A word to practice is Practice Pink.",
+      "Don't add icons from Lucide or another library, except the five brand logos.",
+      "Don't animate the mascot or anything else steadily beside a sentence a child is reading."
+    ]
+  }
+}

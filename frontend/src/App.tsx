@@ -61,6 +61,15 @@ const TeachMonsterABCyaComparison = lazy(
 const IXLDuolingoABCComparison = lazy(
   () => import("./pages/comparisons/IXLVsDuolingoABC.tsx")
 );
+const ElloAlternativesComparison = lazy(
+  () => import("./pages/comparisons/ElloAlternatives.tsx")
+);
+const ReadabilityAlternativesComparison = lazy(
+  () => import("./pages/comparisons/ReadabilityAlternatives.tsx")
+);
+const EpicElloComparison = lazy(
+  () => import("./pages/comparisons/EpicVsEllo.tsx")
+);
 
 // Lazy load article pages
 const WhyChildHatesReading = lazy(
@@ -224,6 +233,18 @@ function App() {
                   <Route
                     path="/comparisons/reading-apps-that-listen-to-your-child-read"
                     element={<AppsThatListenComparison />}
+                  />
+                  <Route
+                    path="/comparisons/ello-alternatives"
+                    element={<ElloAlternativesComparison />}
+                  />
+                  <Route
+                    path="/comparisons/readability-alternatives"
+                    element={<ReadabilityAlternativesComparison />}
+                  />
+                  <Route
+                    path="/comparisons/epic-vs-ello-vs-word-wiz-ai"
+                    element={<EpicElloComparison />}
                   />
                   <Route
                     path="/comparisons/lexia-vs-raz-kids-vs-word-wiz-ai"

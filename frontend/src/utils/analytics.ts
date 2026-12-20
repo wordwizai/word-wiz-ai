@@ -28,9 +28,18 @@ export const trackSignupClick = (
  * @param location - Where it happened (e.g. 'practice-words', 'article_final_cta', 'try_page')
  */
 export const trackTryEvent = (
-  event: 'try_link_click' | 'try_attempt' | 'try_completed',
+  event: 'try_link_click' | 'try_attempt' | 'try_completed' | 'try_share_click',
   pattern: string,
   location: string
 ) => {
   track(event, { pattern, location });
+};
+
+/**
+ * Track downloads of the free printables linked from guides
+ * @param file - The printable's file name (e.g. 'magic-e-sentences.pdf')
+ * @param location - Where the link was clicked (e.g. 'inline_cta')
+ */
+export const trackPrintableDownload = (file: string, location: string) => {
+  track('printable_download', { file, location });
 };

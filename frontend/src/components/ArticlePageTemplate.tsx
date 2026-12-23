@@ -16,6 +16,7 @@ import {
   CheckCircle,
   Info as InfoIcon,
   Lightbulb,
+  Mic,
 } from "./icons";
 import {
   Facebook,
@@ -403,6 +404,43 @@ const RelatedArticlesComponent: React.FC<{ articles: RelatedArticle[] }> = ({
   </Card>
 );
 
+// Shown once near the top of every article, so the offer to try doesn't depend
+// on visitors scrolling all the way to FinalCta. data-sitemap-ignore keeps this shared card out of the content hash in scripts/prerender.mjs, so
+// adding or rewording it doesn't mark every article as updated.
+const EarlyTryCard: React.FC<{ canonicalUrl: string }> = ({ canonicalUrl }) => {
+  const tryPattern = getPracticeLinksForArticle(
+    new URL(canonicalUrl).pathname
+  )[0];
+  if (!tryPattern) return null;
+
+  return (
+    <Card data-sitemap-ignore className="not-prose my-8 border-primary/20 bg-primary/5">
+      <CardContent className="flex flex-col items-center justify-between gap-4 p-6 md:flex-row">
+        <div className="text-center md:text-left">
+          <p className="mb-1 text-lg font-semibold">
+            See which sounds your child misses
+          </p>
+          <p className="text-sm text-muted-foreground">
+            They read three short sentences out loud and Word Wiz shows what to
+            work on. Free, no account needed.
+          </p>
+        </div>
+        <Button asChild size="lg" className="w-full flex-shrink-0 md:w-auto">
+          <Link
+            to={`/try/${tryPattern.slug}`}
+            onClick={() =>
+              trackTryEvent("try_link_click", tryPattern.slug, "article_early_cta")
+            }
+          >
+            <Mic className="size-5" />
+            Try it out loud
+          </Link>
+        </Button>
+      </CardContent>
+    </Card>
+  );
+};
+
 // Leads with the no-account try page for the article's first practice
 // pattern, so a parent can hear what Word Wiz does before signing up.
 const FinalCta: React.FC<{ canonicalUrl: string; headline: string }> = ({
@@ -616,6 +654,19 @@ const ArticlePageTemplate: React.FC<ArticlePageProps> = ({
       ? { ...structuredData, dateModified: updatedDate }
       : structuredData;
 
+  // The second main heading: far enough in that the intro has been read, early
+  // enough that people who leave partway still see it. Pages that already have
+  // an inline CTA before that get the card at the first heading instead, so the
+  // two don't sit on screen together.
+  const mainHeadings = content.flatMap((section, idx) =>
+    section.type === "heading" && section.level === 2 ? [idx] : []
+  );
+  const earlyTryIndex = inlineCTAs.some(
+    (cta) => cta.afterSection < mainHeadings[1]
+  )
+    ? mainHeadings[0]
+    : mainHeadings[1];
+
   const renderSection = (section: ArticleSection, idx: number) => {
     // Check if there's a CTA to insert after this section
     const ctaAfterSection = inlineCTAs.find((cta) => cta.afterSection === idx);
@@ -751,7 +802,14 @@ const ArticlePageTemplate: React.FC<ArticlePageProps> = ({
               {/* Main Content */}
               <div className="lg:col-span-8">
                 <div className="prose prose-lg max-w-none">
-                  {content.map((section, idx) => renderSection(section, idx))}
+                  {content.map((section, idx) => (
+                    <React.Fragment key={idx}>
+                      {idx === earlyTryIndex && (
+                        <EarlyTryCard canonicalUrl={canonicalUrl} />
+                      )}
+                      {renderSection(section, idx)}
+                    </React.Fragment>
+                  ))}
                 </div>
 
                 <PracticeWordListsCard canonicalUrl={canonicalUrl} />

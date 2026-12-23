@@ -11,6 +11,7 @@ import AnimatedPracticeDemo from "@/components/AnimatedPracticeDemo";
 import TrustBadgeCarousel from "@/components/TrustBadgeCarousel";
 import { googleLogin } from "@/api";
 import { GoogleIcon } from "@/components/GoogleIcon";
+import { Mic } from "@/components/icons";
 import { trackSignupClick, trackTryEvent } from "@/utils/analytics";
 import { AuthContext } from "@/contexts/AuthContext";
 import { ORGANIZATION_ID, ORGANIZATION_SCHEMA } from "@/data/organization";
@@ -132,47 +133,50 @@ const LandingPage = () => {
                     </Button>
                   ) : (
                     <>
-                  {/* Primary CTA - Google Sign In */}
-                  <Button
-                    size="lg"
-                    className="w-full sm:w-auto min-h-[56px] px-8 text-base font-semibold"
-                    onClick={() => {
-                      trackSignupClick("hero", "google");
-                      googleLogin();
-                    }}
-                  >
-                    <GoogleIcon className="w-5 h-5 mr-2" />
-                    Sign in with Google
-                  </Button>
+                      {/* Reading a sentence comes before signing in, so a
+                          parent sees it work first. /try offers the account
+                          at the end. */}
+                      <Button
+                        asChild
+                        size="lg"
+                        className="w-full sm:w-auto min-h-[56px] px-8 text-base font-semibold"
+                      >
+                        <Link
+                          to="/try"
+                          onClick={() =>
+                            trackTryEvent("try_link_click", "at-family", "home_hero")
+                          }
+                        >
+                          <Mic className="size-5" />
+                          Try it out loud
+                        </Link>
+                      </Button>
 
-                  {/* Secondary CTA */}
-                  <Link to="/signup" className="w-full sm:w-auto">
-                    <Button
-                      variant="outline"
-                      size="lg"
-                      className="w-full sm:w-auto min-h-[56px] px-8 text-base font-semibold"
-                      onClick={() => trackSignupClick("hero", "link")}
-                    >
-                      Create Account
-                    </Button>
-                  </Link>
+                      <Button
+                        variant="outline"
+                        size="lg"
+                        className="w-full sm:w-auto min-h-[56px] px-8 text-base font-semibold"
+                        onClick={() => {
+                          trackSignupClick("hero", "google");
+                          googleLogin();
+                        }}
+                      >
+                        <GoogleIcon className="w-5 h-5 mr-2" />
+                        Sign in with Google
+                      </Button>
                     </>
                   )}
                 </div>
 
-                {/* The no-account demo, for parents who want to see it work
-                    before signing up. Nothing on the home page linked to it. */}
                 {!signedIn && (
                   <p className="text-sm text-muted-foreground">
-                    Not ready to sign up?{" "}
+                    Three short sentences, no account needed. Or{" "}
                     <Link
-                      to="/try"
-                      onClick={() =>
-                        trackTryEvent("try_link_click", "at-family", "home_hero")
-                      }
+                      to="/signup"
+                      onClick={() => trackSignupClick("hero", "link")}
                       className="font-semibold text-primary underline-offset-4 hover:underline"
                     >
-                      Try three sentences first, no account needed
+                      sign up with email
                     </Link>
                   </p>
                 )}

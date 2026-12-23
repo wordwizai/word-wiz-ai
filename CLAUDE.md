@@ -41,6 +41,7 @@ python -m tests.extraction.run_extraction_tests         # Extraction tests
 python -m tests.system.run_system_tests                 # Full E2E tests
 python -m tests.benchmark.run --name <config>           # Accuracy benchmark on speechocean762 (see tests/benchmark/README.md)
 python -m tests.benchmark.compare <base.json> <cand.json>  # Accept or reject a change against a baseline run
+python scripts/usage_stats.py                           # Accounts, readers, words, weekly return (read-only; see docs/usage-stats.md)
 ```
 
 ### Frontend (from `/frontend`)
@@ -332,7 +333,7 @@ Key relationships:
 - `users` → `sessions` (1:many) → `feedback_entries` (1:many)
 - `sessions` → `activities` (1:1)
 
-Try mode (`/try`) adds one `users` row per browser on its first accepted reading, with `is_guest = 1`, username `guest-<uuid>` and no email or password (`crud/guest_users.py`, id kept in `frontend/src/services/guestId.ts`). Signing up from that browser, by email or Google, turns the row into the account, so a person counts once. Count real accounts with `WHERE is_guest = 0`. Tests: `python -m unittest tests.test_guest_users tests.test_guest_router`.
+Try mode (`/try`) adds one `users` row per browser on its first accepted reading, with `is_guest = 1`, username `guest-<uuid>` and no email or password (`crud/guest_users.py`, id kept in `frontend/src/services/guestId.ts`). Signing up from that browser, by email or Google, turns the row into the account, so a person counts once. Count real accounts with `WHERE is_guest = 0`. `signed_up_at` is the signup time, NULL for guests and for accounts older than the column. Tests: `python -m unittest tests.test_guest_users tests.test_guest_router`.
 
 ## Common Patterns
 

@@ -64,6 +64,7 @@ def create_user(db: Session, user: User):
     Returns:
         User: The created user object.
     """
+    user.signed_up_at = datetime.now(timezone.utc)
     db.add(user)
     db.flush()
 

@@ -11,6 +11,7 @@ a second row for the same person.
 """
 
 import uuid
+from datetime import datetime, timezone
 
 from models import User, UserSettings
 from sqlalchemy.exc import IntegrityError
@@ -80,6 +81,7 @@ def upgrade_guest_user(
     user.full_name = full_name
     user.hashed_password = hashed_password
     user.is_guest = False
+    user.signed_up_at = datetime.now(timezone.utc)
     # Guest rows skip settings because they never sign in; accounts need them.
     if user.settings is None:
         db.add(UserSettings(user_id=user.id))

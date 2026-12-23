@@ -171,6 +171,68 @@ const About = () => {
         </div>
       </motion.section>
 
+      {/* Accuracy Section. Figures are from the "What the child hears" table in
+          BENCHMARK.md (79.7% and 40.5%); update both together. */}
+      <motion.section
+        className="px-6 py-20 bg-background"
+        variants={fadeUpVariant}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.6 }}
+      >
+        <div className="max-w-3xl mx-auto space-y-6">
+          <h2 className="text-3xl md:text-4xl font-bold text-center">
+            How often it gets it wrong
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            A reading tutor shouldn't tell a child to fix a word they read
+            correctly. We measured how often Word Wiz does that, before and
+            after a round of changes to its scoring.
+          </p>
+          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {[
+              { label: "Before the changes", value: "80%" },
+              { label: "After the changes", value: "41%" },
+            ].map((result) => (
+              <div
+                key={result.label}
+                className="flex flex-col rounded-2xl border bg-card p-6 text-center"
+              >
+                <dt className="font-medium">{result.label}</dt>
+                <dd className="mt-2">
+                  <span className="block text-5xl font-bold tracking-tight">
+                    {result.value}
+                  </span>
+                  <span className="mt-3 block text-muted-foreground">
+                    of scored readings had a correctly read word corrected
+                  </span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="text-muted-foreground leading-relaxed">
+            The new scoring is more careful about correcting a word, so it also
+            misses more real mistakes than the old one did.
+          </p>
+          <p className="text-muted-foreground leading-relaxed">
+            The test used 2,500 recordings from 125 non-native English
+            speakers, both children and adults, with every word scored by
+            experts. They were not beginning readers, so the numbers may be
+            different for a child who is learning to read. You can{" "}
+            <a
+              href="https://github.com/wordwizai/word-wiz-ai/blob/main/BENCHMARK.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary underline"
+            >
+              read the full method and results
+            </a>
+            .
+          </p>
+        </div>
+      </motion.section>
+
       {/* Founder Section */}
       <motion.section
         className="px-6 py-20 bg-background"

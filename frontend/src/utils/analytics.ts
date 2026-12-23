@@ -21,7 +21,7 @@ export const trackSignupClick = (
 /**
  * Track the guest "try it" funnel, one event name per step so each shows up
  * separately in Vercel Analytics:
- * - try_link_click: a "try it" link on a guide or practice page was clicked
+ * - try_link_click: a "try it" link was clicked (home, guide or practice page)
  * - try_attempt: a sentence was read on /try (one per recording sent)
  * - try_completed: every sentence on the page was read
  * @param pattern - The practice pattern slug (e.g. 'a-e-magic-e')

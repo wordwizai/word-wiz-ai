@@ -6,7 +6,8 @@ import { AuthContext } from "@/contexts/AuthContext";
 import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
 import { GoogleIcon } from "./GoogleIcon";
-import { trackSignupClick } from "@/utils/analytics";
+import { Mic } from "./icons";
+import { trackSignupClick, trackTryEvent } from "@/utils/analytics";
 import { PenGroup } from "./landing/TeacherPen";
 import { cardGlow, floatingCard, sectionTitle } from "./landing/styles";
 
@@ -61,6 +62,22 @@ const LandingPageCTA = ({ fadeUpVariant }: LandingPageCTAProps) => {
             ) : (
               <>
                 <Button
+                  asChild
+                  size="lg"
+                  className="min-h-[56px] w-full px-8 text-base font-semibold sm:w-auto"
+                >
+                  <Link
+                    to="/try"
+                    onClick={() =>
+                      trackTryEvent("try_link_click", "at-family", "landing_cta")
+                    }
+                  >
+                    <Mic className="size-5" />
+                    Try it out loud
+                  </Link>
+                </Button>
+                <Button
+                  variant="outline"
                   size="lg"
                   className="min-h-[56px] w-full px-8 text-base font-semibold sm:w-auto"
                   onClick={() => {
@@ -71,24 +88,11 @@ const LandingPageCTA = ({ fadeUpVariant }: LandingPageCTAProps) => {
                   <GoogleIcon className="mr-2 h-5 w-5" />
                   Sign in with Google
                 </Button>
-                <Button
-                  asChild
-                  variant="outline"
-                  size="lg"
-                  className="min-h-[56px] w-full px-8 text-base font-semibold sm:w-auto"
-                >
-                  <Link
-                    to="/signup"
-                    onClick={() => trackSignupClick("landing_cta", "link")}
-                  >
-                    Create Account
-                  </Link>
-                </Button>
               </>
             )}
           </div>
           <p className="text-sm text-muted-foreground">
-            Free forever · No ads · No card needed
+            Free forever · No ads · No account needed to try
           </p>
         </PenGroup>
       </div>

@@ -24,6 +24,7 @@ export const trackSignupClick = (
  * - try_link_click: a "try it" link on a guide or practice page was clicked
  * - try_attempt: a sentence was read on /try (one per recording sent)
  * - try_completed: every sentence on the page was read
+ * - try_share_click: a link to /try was shared (with a teacher or a class)
  * @param pattern - The practice pattern slug (e.g. 'a-e-magic-e')
  * @param location - Where it happened (e.g. 'practice-words', 'article_final_cta', 'try_page')
  */

@@ -5,7 +5,8 @@ small EC2 box, plus Deepgram word timing and Google TTS), and the route has
 no account behind it. These limits keep one visitor from running up the bill
 or starving signed-in users:
 
-- a per-IP sliding window (short burst limit + daily limit),
+- a sliding window per browser (short burst limit + daily limit),
+- a larger one per IP, sized so a class on one school network fits,
 - a site-wide hourly cap across all guests,
 - a concurrency cap, enforced by the router with an asyncio.Semaphore.
 

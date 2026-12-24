@@ -9,8 +9,9 @@ before creating an account. Compared with /ai/analyze-audio this route:
 - never stores the recording (cache_audio=False in preprocessing),
 - skips the GPT next-sentence step (the page walks through fixed sentences),
 - only scores sentences from the practice-word pages (data/phonics_patterns.json),
-- is rate-limited per IP, capped site-wide per hour, and runs a limited
-  number of analyses at once so guests can't starve signed-in users.
+- is rate-limited per browser and per network, capped site-wide per hour, and
+  runs a limited number of analyses at once so guests can't starve signed-in
+  users.
 """
 
 import asyncio
@@ -18,7 +19,7 @@ import json
 
 from core.guest_limits import SlidingWindowLimiter, client_ip, normalize_sentence
 from core.phonics_data import all_patterns
-from crud.guest_users import record_guest_user
+from crud.guest_users import parse_guest_id, record_guest_user
 from database import get_db
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile, status
 from fastapi.concurrency import run_in_threadpool
@@ -33,9 +34,16 @@ router = APIRouter()
 # anyone upload long recordings.
 MAX_AUDIO_BYTES = 1_500_000
 
-# Per visitor: enough to read every sentence on a page a few times over.
-PER_IP_BURST = SlidingWindowLimiter(limit=15, window_seconds=10 * 60)
-PER_IP_DAILY = SlidingWindowLimiter(limit=60, window_seconds=24 * 60 * 60)
+# Per browser: enough to read every sentence on a page a few times over. The
+# browser picks its own id, so this keeps use fair but doesn't stop abuse.
+PER_BROWSER_BURST = SlidingWindowLimiter(limit=15, window_seconds=10 * 60)
+PER_BROWSER_DAILY = SlidingWindowLimiter(limit=60, window_seconds=24 * 60 * 60)
+# Per network: a school often shares one IP, so this has to fit a class of 30
+# reading three sentences each, with some retries. This is the real limit on
+# one abuser. The daily number stays below SITE_HOURLY so that one network can
+# never use up the whole site's hour.
+PER_IP_BURST = SlidingWindowLimiter(limit=120, window_seconds=10 * 60)
+PER_IP_DAILY = SlidingWindowLimiter(limit=300, window_seconds=24 * 60 * 60)
 # Whole site: bounds the Deepgram/TTS bill if the limits above are dodged.
 SITE_HOURLY = SlidingWindowLimiter(limit=400, window_seconds=60 * 60)
 
@@ -122,7 +130,14 @@ async def guest_analyze_audio(
         )
 
     ip = client_ip(request.client.host if request.client else None, request.headers)
-    if not PER_IP_BURST.hit(ip) or not PER_IP_DAILY.hit(ip):
+    # Browser limits go first, so one browser that is over its own limit doesn't
+    # use up its classmates' share of the network's.
+    browser = parse_guest_id(guest_id)
+    if (
+        (browser and not (PER_BROWSER_BURST.hit(browser) and PER_BROWSER_DAILY.hit(browser)))
+        or not PER_IP_BURST.hit(ip)
+        or not PER_IP_DAILY.hit(ip)
+    ):
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
             detail="You've used up the free tries for now. Create a free account to keep practicing.",
@@ -135,8 +150,8 @@ async def guest_analyze_audio(
 
     _request_count += 1
     if _request_count % 200 == 0:
-        PER_IP_BURST.prune()
-        PER_IP_DAILY.prune()
+        for limiter in (PER_BROWSER_BURST, PER_BROWSER_DAILY, PER_IP_BURST, PER_IP_DAILY):
+            limiter.prune()
 
     # Only accepted readings count a visitor, so refused requests and crawlers
     # never add rows. Counting must never cost the visitor their feedback.

@@ -14,6 +14,7 @@ import os
 import subprocess
 import sys
 import unittest
+import uuid
 from pathlib import Path
 from unittest import mock
 
@@ -98,9 +99,11 @@ class FreshLimits(unittest.TestCase):
 
     def setUp(self):
         patches = [
-            mock.patch.object(guest, "PER_IP_BURST", SlidingWindowLimiter(15, 600)),
-            mock.patch.object(guest, "PER_IP_DAILY", SlidingWindowLimiter(60, 86400)),
-            mock.patch.object(guest, "SITE_HOURLY", SlidingWindowLimiter(400, 3600)),
+            mock.patch.object(guest, name, SlidingWindowLimiter(
+                getattr(guest, name).limit, getattr(guest, name).window))
+            for name in ("PER_BROWSER_BURST", "PER_BROWSER_DAILY",
+                         "PER_IP_BURST", "PER_IP_DAILY", "SITE_HOURLY")
+        ] + [
             mock.patch.object(guest, "_guest_slots", asyncio.Semaphore(guest.GUEST_CONCURRENCY)),
         ]
         for p in patches:
@@ -135,12 +138,37 @@ class RouterChecksTest(FreshLimits):
         self.assertEqual(r.status_code, 413)
         self.stream.assert_not_called()
 
-    def test_per_ip_burst_limit(self):
+    def test_per_browser_burst_limit(self):
+        one, two = str(uuid.uuid4()), str(uuid.uuid4())
         for _ in range(15):
-            self.assertEqual(post(self.client).status_code, 200)
-        r = post(self.client)
+            self.assertEqual(post(self.client, guest_id=one).status_code, 200)
+        r = post(self.client, guest_id=one)
         self.assertEqual(r.status_code, 429)
         self.assertIn("free account", r.json()["detail"])
+        # The same id written another way is still the same browser.
+        self.assertEqual(post(self.client, guest_id=one.upper()).status_code, 429)
+        self.assertEqual(post(self.client, guest_id=two).status_code, 200)
+
+    def test_a_class_on_one_network_can_all_read(self):
+        for _ in range(30):
+            child = str(uuid.uuid4())
+            for _ in range(4):  # three sentences and one retry
+                self.assertEqual(post(self.client, guest_id=child).status_code, 200)
+
+    def test_new_browser_ids_do_not_dodge_the_network_limit(self):
+        for _ in range(120):
+            self.assertEqual(post(self.client, guest_id=str(uuid.uuid4())).status_code, 200)
+        self.assertEqual(post(self.client, guest_id=str(uuid.uuid4())).status_code, 429)
+        self.assertEqual(post(self.client).status_code, 429)
+
+    def test_a_browser_over_its_limit_does_not_use_up_the_network(self):
+        one = str(uuid.uuid4())
+        for _ in range(40):
+            post(self.client, guest_id=one)
+        self.assertEqual(len(guest.PER_IP_BURST._events["testclient"]), 15)
+
+    def test_one_network_cannot_use_up_the_site(self):
+        self.assertLess(guest.PER_IP_DAILY.limit, guest.SITE_HOURLY.limit)
 
     def test_refused_requests_do_not_use_up_quota(self):
         for _ in range(20):
@@ -194,7 +222,7 @@ class GuestUserTest(FreshLimits):
         self.assertEqual(self.guests(), [])
 
     def test_rate_limited_readings_add_nothing(self):
-        for _ in range(15):
+        for _ in range(guest.PER_IP_BURST.limit):
             post(self.client)
         self.assertEqual(post(self.client, guest_id=self.GUEST_ID).status_code, 429)
         self.assertEqual(self.guests(), [])

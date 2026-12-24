@@ -13,6 +13,7 @@ import {
 } from "./icons";
 import LandingPageNavbar from "@/components/LandingPageNavbar";
 import LandingPageFooter from "@/components/LandingPageFooter";
+import ShareWithClass from "@/components/ShareWithClass";
 import { DEFAULT_OG_IMAGE } from "@/components/SeoHead";
 import { trackTryEvent } from "@/utils/analytics";
 import {
@@ -204,6 +205,8 @@ const PracticePageTemplate = ({ pattern }: { pattern: PhonicsPattern }) => {
                 </Button>
               </CardContent>
             </Card>
+
+            <ShareWithClass pattern={pattern} />
 
             <section className="mb-8">
               <h2 className="text-2xl font-bold mb-4">Decodable Sentences</h2>

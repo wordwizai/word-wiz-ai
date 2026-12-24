@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect, useCallback } from "react";
 import hark from "hark";
 import { toast } from "sonner";
+import { describeMicError, type MicPermission } from "@/lib/micHelp";
 import { WarmMic } from "@/lib/warmMic";
 
 // Stop on our own if the reader never pauses (or the room never goes quiet
@@ -10,43 +11,20 @@ const MAX_RECORDING_MS = 30_000;
 const MIN_RECORDING_SECONDS = 0.6;
 // Peak sample level below which we treat the clip as silence (about -40 dBFS).
 const SILENCE_PEAK = 0.01;
-const SILENCE_DELAY_MS = 2000;
+// How long the reader can be quiet before we stop for them. Beginning readers
+// stop mid-sentence to sound out a word, and at 2 s the rest of the sentence
+// was cut off and scored as missed.
+const SILENCE_DELAY_MS = 4000;
+// How much of that closing silence is sent. The rest is only waiting, and it
+// would count toward the guest page's 20 s limit on recordings.
+const KEPT_SILENCE_MS = 2000;
 // A grown-up usually has to act on these, so give them time to read it.
 const HELP_TOAST_MS = 10_000;
+// One id, so a second failed tap updates the message instead of stacking it.
+const MIC_HELP_ID = "mic-help";
 // An open mic keeps the browser's recording indicator on, so let it go once
 // nobody has tapped for a while. The next tap then opens it from cold.
 const IDLE_RELEASE_MS = 2 * 60_000;
-
-/** Explain a getUserMedia failure in words a parent can act on. */
-function describeMicError(error: unknown): { title: string; description: string } {
-  const name = error instanceof DOMException ? error.name : "";
-  switch (name) {
-    case "NotAllowedError":
-    case "SecurityError":
-      return {
-        title: "Microphone is off",
-        description:
-          "Click the lock or microphone icon in the browser's address bar, allow the microphone for this site, then tap the microphone again.",
-      };
-    case "NotFoundError":
-    case "OverconstrainedError":
-      return {
-        title: "No microphone found",
-        description: "Plug in a microphone or check that it's turned on, then tap the microphone again.",
-      };
-    case "NotReadableError":
-    case "AbortError":
-      return {
-        title: "Microphone is busy",
-        description: "Another app (like a video call) is using the microphone. Close it, then tap the microphone again.",
-      };
-    default:
-      return {
-        title: "Microphone didn't start",
-        description: "Please tap the microphone to try again.",
-      };
-  }
-}
 
 function encodeWAV(samples: Float32Array, sampleRate: number) {
   const buffer = new ArrayBuffer(44 + samples.length * 2);
@@ -113,14 +91,23 @@ function closeMic(mic: Mic) {
   mic.audioContext.close();
 }
 
-async function micAlreadyAllowed() {
+/** Null in older Safari and Firefox, which can't be asked. */
+async function micPermissionStatus(): Promise<PermissionStatus | null> {
   try {
-    const status = await navigator.permissions.query({ name: "microphone" });
-    return status.state === "granted";
+    return await navigator.permissions.query({ name: "microphone" });
   } catch {
-    // Older Safari and Firefox can't be asked. Wait for the tap.
-    return false;
+    return null;
   }
+}
+
+/** Stays up until the mic works, the page is left, or it's closed. */
+function showMicHelp(title: string, description: string) {
+  toast.error(title, {
+    id: MIC_HELP_ID,
+    description,
+    duration: Infinity,
+    closeButton: true,
+  });
 }
 
 export function useAudioRecorder(onFinish: (audioFile: File) => void) {
@@ -142,8 +129,12 @@ export function useAudioRecorder(onFinish: (audioFile: File) => void) {
     // If the mic is already allowed, open it now so the first tap is
     // instant too.
     const warmIfAllowed = () =>
-      micAlreadyAllowed().then((allowed) => {
-        if (allowed && active && document.visibilityState === "visible") {
+      micPermissionStatus().then((status) => {
+        if (
+          status?.state === "granted" &&
+          active &&
+          document.visibilityState === "visible"
+        ) {
           void mic.warm();
         }
       });
@@ -160,6 +151,16 @@ export function useAudioRecorder(onFinish: (audioFile: File) => void) {
         void mic.warm();
       }
     };
+    // Allowed from the browser's own settings: the help has done its job.
+    let permission: PermissionStatus | null = null;
+    const onPermissionChange = () => {
+      if (permission?.state === "granted") toast.dismiss(MIC_HELP_ID);
+    };
+    void micPermissionStatus().then((status) => {
+      if (!active) return;
+      permission = status;
+      permission?.addEventListener("change", onPermissionChange);
+    });
     void warmIfAllowed();
     document.addEventListener("visibilitychange", onVisibilityChange);
     navigator.mediaDevices?.addEventListener("devicechange", onDeviceChange);
@@ -167,6 +168,8 @@ export function useAudioRecorder(onFinish: (audioFile: File) => void) {
       active = false;
       document.removeEventListener("visibilitychange", onVisibilityChange);
       navigator.mediaDevices?.removeEventListener("devicechange", onDeviceChange);
+      permission?.removeEventListener("change", onPermissionChange);
+      toast.dismiss(MIC_HELP_ID);
       // Leaving the page mid-recording: release the mic, don't analyze.
       teardownRef.current?.();
       mic.close();
@@ -179,10 +182,10 @@ export function useAudioRecorder(onFinish: (audioFile: File) => void) {
 
     if (!navigator.mediaDevices?.getUserMedia) {
       // Old browser, or the page isn't served over https.
-      toast.error("Can't record here", {
-        description: "This browser can't record audio. Please try the latest Chrome, Edge, or Safari.",
-        duration: HELP_TOAST_MS,
-      });
+      showMicHelp(
+        "Can't record here",
+        "This browser can't record audio. Please try the latest Chrome, Edge, or Safari.",
+      );
       busyRef.current = false;
       return;
     }
@@ -198,8 +201,14 @@ export function useAudioRecorder(onFinish: (audioFile: File) => void) {
       console.error("Error starting audio recording:", error);
       // Usually a blocked or missing microphone. Without this the button
       // just did nothing, which a child can't diagnose.
-      const { title, description } = describeMicError(error);
-      toast.error(title, { description, duration: HELP_TOAST_MS });
+      const permission: MicPermission =
+        (await micPermissionStatus())?.state ?? "unknown";
+      const { title, description } = describeMicError(
+        error instanceof DOMException ? error : { name: "", message: "" },
+        permission,
+        navigator.userAgent,
+      );
+      showMicHelp(title, description);
       busyRef.current = false;
       return;
     }
@@ -208,6 +217,7 @@ export function useAudioRecorder(onFinish: (audioFile: File) => void) {
       busyRef.current = false;
       return;
     }
+    toast.dismiss(MIC_HELP_ID);
     const recordingMic = opened;
     const { stream, audioContext } = recordingMic;
     // A context first made by this tap was created after an await, so some
@@ -218,9 +228,11 @@ export function useAudioRecorder(onFinish: (audioFile: File) => void) {
     }
 
     const audioChunks: Float32Array[] = [];
+    let sampleCount = 0;
 
     recordingMic.onChunk = (inputData) => {
       audioChunks.push(new Float32Array(inputData));
+      sampleCount += inputData.length;
       let sum = 0;
       for (let i = 0; i < inputData.length; i++) sum += inputData[i] ** 2;
       levelRef.current = Math.sqrt(sum / inputData.length);
@@ -230,6 +242,8 @@ export function useAudioRecorder(onFinish: (audioFile: File) => void) {
 
     let silenceTimer: ReturnType<typeof setTimeout> | null = null;
     let heardSpeech = false;
+    // Where to end the clip when silence stopped it. Null when it was tapped.
+    let endAtSample: number | null = null;
     const speechEvents = hark(stream, {
       threshold: -50,
       interval: 50,
@@ -242,7 +256,12 @@ export function useAudioRecorder(onFinish: (audioFile: File) => void) {
       if (silenceTimer) clearTimeout(silenceTimer);
     });
     speechEvents.on("stopped_speaking", () => {
-      silenceTimer = setTimeout(() => stopHandlerRef.current?.(), SILENCE_DELAY_MS);
+      const quietFrom = sampleCount;
+      silenceTimer = setTimeout(() => {
+        endAtSample =
+          quietFrom + Math.round((audioContext.sampleRate * KEPT_SILENCE_MS) / 1000);
+        stopHandlerRef.current?.();
+      }, SILENCE_DELAY_MS);
     });
     const maxTimer = setTimeout(() => stopHandlerRef.current?.(), MAX_RECORDING_MS);
 
@@ -252,7 +271,7 @@ export function useAudioRecorder(onFinish: (audioFile: File) => void) {
       // hark polls on an interval until stopped; it used to keep running
       // after every recording. Stop it before clearing silenceTimer, because
       // stop() fires one last stopped_speaking, and the timer that sets
-      // would otherwise end the next recording 2 s in.
+      // would otherwise end the next recording early.
       speechEvents.stop();
       if (silenceTimer) clearTimeout(silenceTimer);
       clearTimeout(maxTimer);
@@ -271,11 +290,12 @@ export function useAudioRecorder(onFinish: (audioFile: File) => void) {
       teardown();
       setIsRecording(false);
 
-      const length = audioChunks.reduce((acc, cur) => acc + cur.length, 0);
+      const length = Math.min(sampleCount, endAtSample ?? sampleCount);
       const mergedBuffer = new Float32Array(length);
       let offset = 0;
       let peak = 0;
-      for (const chunk of audioChunks) {
+      for (const recorded of audioChunks) {
+        const chunk = recorded.subarray(0, length - offset);
         mergedBuffer.set(chunk, offset);
         offset += chunk.length;
         for (let i = 0; i < chunk.length; i++) {

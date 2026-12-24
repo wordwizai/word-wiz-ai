@@ -10,6 +10,7 @@ from unittest import mock
 
 from tests.phonics_helpers import make_db
 
+from authlib.integrations.starlette_client import OAuthError  # noqa: E402
 from fastapi import FastAPI  # noqa: E402
 from fastapi.responses import RedirectResponse  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
@@ -185,6 +186,74 @@ class GoogleSignupFromGuestTest(unittest.TestCase):
         self.client.get(f"/auth/google/login?guest_id={GUEST_ID}", follow_redirects=False)
         self.sign_in("/auth/google/login")
         self.assertEqual(sorted(u.is_guest for u in self.users()), [False, True])
+
+    def add_account(self, username, email):
+        self.db.add(User(username=username, email=email))
+        self.db.commit()
+
+    def test_a_taken_username_still_signs_up(self):
+        self.add_account("leo", "leo@other.test")
+        r = self.sign_in("/auth/google/login")
+        self.assertEqual(r.status_code, 307, r.text)
+        self.assertIn("/oauth-callback?token=", r.headers["location"])
+        user = self.db.query(User).filter(User.email == "leo@example.test").one()
+        self.assertRegex(user.username, r"^leo-[0-9a-f]{6}$")
+        self.assertIsNotNone(user.settings)
+
+    def test_a_taken_username_still_takes_over_the_guest_row(self):
+        self.add_account("leo", "leo@other.test")
+        guest_row_id = record_guest_user(self.db, GUEST_ID).id
+        self.sign_in(f"/auth/google/login?guest_id={GUEST_ID}")
+        self.db.expire_all()
+        user = self.db.query(User).filter(User.email == "leo@example.test").one()
+        self.assertEqual(user.id, guest_row_id)
+        self.assertFalse(user.is_guest)
+
+    def test_a_username_taken_at_the_last_moment_is_retried(self):
+        real = google_auth.create_user
+
+        def taken_first_time(db, user):
+            if user.username == "leo":
+                self.add_account("leo", "leo@other.test")
+            return real(db, user)
+
+        with mock.patch.object(google_auth, "create_user", side_effect=taken_first_time):
+            r = self.sign_in("/auth/google/login")
+        self.assertEqual(r.status_code, 307, r.text)
+        self.assertEqual(
+            sorted(u.email for u in self.users()), ["leo@example.test", "leo@other.test"]
+        )
+
+    def test_two_tabs_signing_up_at_once_share_one_account(self):
+        real = google_auth.create_user
+
+        def other_tab_wins(db, user):
+            self.add_account("leo", "leo@example.test")
+            return real(db, user)
+
+        with mock.patch.object(google_auth, "create_user", side_effect=other_tab_wins):
+            r = self.sign_in("/auth/google/login")
+        self.assertIn("/oauth-callback?token=", r.headers["location"])
+        self.assertEqual(len(self.users()), 1)
+
+    def test_unfinished_sign_ins_go_back_to_the_signup_page(self):
+        for error, reason in (("access_denied", "cancelled"), ("mismatching_state", "failed")):
+            with mock.patch.object(
+                google_auth.oauth.google, "authorize_access_token",
+                side_effect=OAuthError(error=error),
+            ):
+                r = self.sign_in("/auth/google/login")
+            self.assertEqual(r.status_code, 307, r.text)
+            self.assertEqual(
+                r.headers["location"], f"https://example.test/signup?google={reason}"
+            )
+        self.assertEqual(self.users(), [])
+
+    def test_an_unverified_email_makes_no_account(self):
+        with mock.patch.dict(self.USERINFO, {"email_verified": False}):
+            r = self.sign_in("/auth/google/login")
+        self.assertEqual(r.headers["location"], "https://example.test/signup?google=failed")
+        self.assertEqual(self.users(), [])
 
 
 class ParseGuestIdTest(unittest.TestCase):

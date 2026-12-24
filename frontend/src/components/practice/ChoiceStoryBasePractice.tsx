@@ -5,10 +5,11 @@ import { useFeedbackAudio } from "@/hooks/useFeedbackAudio";
 import { AuthContext } from "@/contexts/AuthContext";
 import { getCurrentSessionState, type Session } from "@/api";
 import { showPracticeErrorToast } from "@/utils/errorHandling";
-import type {
-  PracticeStageState,
-  PronunciationAnalysis,
-  SentenceOptions,
+import {
+  FALLBACK_SENTENCE,
+  type PracticeStageState,
+  type PronunciationAnalysis,
+  type SentenceOptions,
 } from "./types";
 
 export interface ChoiceStoryRenderProps extends PracticeStageState {
@@ -123,7 +124,7 @@ const ChoiceStoryBasePractice = ({
         setSentenceOptions(null);
         setShowSentenceOptions(false);
       } else {
-        setCurrentSentence("The quick brown fox jumped over the lazy dog");
+        setCurrentSentence(FALLBACK_SENTENCE);
       }
     };
     getCurrentSentence();

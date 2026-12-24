@@ -6,7 +6,11 @@ import { AuthContext } from "@/contexts/AuthContext";
 import { getCurrentSessionState, type Session } from "@/api";
 import { showPracticeErrorToast } from "@/utils/errorHandling";
 import type { SessionResult } from "@/lib/phonics";
-import type { PracticeStageState, PronunciationAnalysis } from "./types";
+import {
+  FALLBACK_SENTENCE,
+  type PracticeStageState,
+  type PronunciationAnalysis,
+} from "./types";
 
 export interface BasePracticeRenderProps extends PracticeStageState {
   currentSentence: string | null;
@@ -32,7 +36,6 @@ interface BasePracticeProps {
   renderContent: (props: BasePracticeRenderProps) => ReactElement;
 }
 
-const FALLBACK_SENTENCE = "The quick brown fox jumped over the lazy dog";
 const NEXT_AUDIO_WAIT_MS = 5000;
 
 const BasePractice = ({ session, renderContent }: BasePracticeProps) => {

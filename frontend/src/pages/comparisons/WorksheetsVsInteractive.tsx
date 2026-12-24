@@ -446,7 +446,8 @@ const WorksheetsVsInteractive = () => {
         type: "success",
         title: "Word Wiz AI: The Best of Interactive Practice",
         content:
-          "Word Wiz AI combines the engagement of interactive apps with phoneme-level pronunciation feedback that catches errors worksheets miss. The AI gives immediate, specific feedback on each sound. Use alongside worksheets for comprehensive phonics practice at no cost. Visit wordwizai.com to get started.",
+          "Word Wiz AI combines the engagement of interactive apps with phoneme-level pronunciation feedback that catches errors worksheets miss. The AI gives immediate, specific feedback on each sound. Use alongside worksheets for comprehensive phonics practice at no cost.",
+        showTryLink: true,
       },
     },
     {

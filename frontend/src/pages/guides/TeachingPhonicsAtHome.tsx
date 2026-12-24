@@ -597,16 +597,16 @@ const TeachingPhonicsAtHome = () => {
       title: "Practice Pronunciation with Word Wiz AI",
       description:
         "Free speech recognition provides instant feedback on pronunciation, catching errors you might miss",
-      buttonText: "Try Free",
-      buttonHref: "/signup",
+      buttonText: "Try it out loud",
+      buttonHref: "/try/at-family",
     },
     {
       afterSection: 36,
       title: "Make Phonics Practice Easier",
       description:
         "Word Wiz AI listens to your child read and provides specific, encouraging feedback automatically",
-      buttonText: "Start Practicing",
-      buttonHref: "/signup",
+      buttonText: "Try it out loud",
+      buttonHref: "/try/at-family",
     },
   ];
 

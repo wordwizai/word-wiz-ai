@@ -11,6 +11,7 @@ import DynamicIcon from "@/components/DynamicIcon";
 import TeacherAssignments from "@/components/phonics/TeacherAssignments";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { getPatternBySlug, type PhonicsPattern } from "@/data/phonicsPatterns";
 import { useActivities, useStartActivity } from "@/hooks/useActivities";
 import { useMyAssignments, useStartPattern } from "@/hooks/usePhonics";
 import {
@@ -19,6 +20,7 @@ import {
   friendlyDate,
   pickDailyActivities,
 } from "@/lib/activities";
+import { getTriedPattern } from "@/lib/triedPattern";
 
 interface DashboardSession {
   id: number;
@@ -35,6 +37,11 @@ interface DashboardSession {
 }
 
 const RECENT_LIMIT = 4;
+
+// Where a new reader starts if they haven't read anything on /try: the same
+// -at words /try opens with. The other picks can open on a sentence far too
+// hard for a first try.
+const FIRST_PATTERN_SLUG = "at-family";
 
 // Phonics sessions all share one activity, so they're told apart by pattern.
 const recentKey = (s: DashboardSession) =>
@@ -56,7 +63,10 @@ const Dashboard = () => {
   const { assignments } = useMyAssignments();
 
   const [sessions, setSessions] = useState<DashboardSession[] | null>(null);
+  const [sessionsFailed, setSessionsFailed] = useState(false);
   const [streak, setStreak] = useState(0);
+  const [triedPattern] = useState(() => getPatternBySlug(getTriedPattern() ?? ""));
+  const firstPattern = triedPattern ?? getPatternBySlug(FIRST_PATTERN_SLUG);
 
   useEffect(() => {
     if (!token) return;
@@ -73,6 +83,7 @@ const Dashboard = () => {
       .catch((error: unknown) => {
         console.error("Error fetching sessions:", error);
         setSessions([]);
+        setSessionsFailed(true);
       });
     getUserStatistics(token)
       .then((stats) => setStreak(stats.current_streak))
@@ -134,6 +145,18 @@ const Dashboard = () => {
         )
       )}
 
+      {/* A failed fetch also leaves the list empty, and that reader may not
+          be new. */}
+      {sessions?.length === 0 && !sessionsFailed && firstPattern && (
+        <StartHereCard
+          pattern={firstPattern}
+          tried={!!triedPattern}
+          isStarting={startingSlug === firstPattern.slug}
+          disabled={startingId !== null || startingSlug !== null}
+          onStart={() => startPattern(firstPattern.slug)}
+        />
+      )}
+
       <TeacherAssignments assignments={assignments} onlyOpen limit={3} />
 
       <section aria-labelledby="picks-heading">
@@ -188,61 +211,110 @@ const ContinueCard = ({
 }: {
   session: DashboardSession;
   onContinue: () => void;
-}) => {
-  const pastel = activityPastel(session.activity.id);
+}) => (
+  <NextUpCard
+    pastel={activityPastel(session.activity.id)}
+    icon={session.activity.emoji_icon}
+    eyebrow="Pick up where you left off"
+    title={session.pattern_name ?? session.activity.title}
+    detail={`${activityTypeLabel(session.activity.activity_type)} · ${friendlyDate(session.created_at)}`}
+    buttonLabel="Keep reading"
+    onClick={onContinue}
+  />
+);
 
-  return (
-    // Laid out by the card's own width, not the viewport's. On a tablet the
-    // sidebar leaves ~450px, and a viewport breakpoint put the button on top
-    // of the title.
-    <section
-      aria-labelledby="continue-heading"
-      className="@container rounded-3xl p-5 shadow-sm ring-1 ring-inset ring-black/5 sm:p-8 dark:shadow-black/50 dark:inset-shadow-2xs dark:inset-shadow-white/10"
-      style={{ backgroundColor: pastel.background }}
-    >
-      <div className="flex flex-col gap-5 @xl:flex-row @xl:items-center @xl:gap-6">
-      <div className="flex min-w-0 flex-1 items-center gap-4 sm:gap-6">
-        <span
-          className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white/60 sm:size-20 dark:bg-white/10"
+const StartHereCard = ({
+  pattern,
+  tried,
+  isStarting,
+  disabled,
+  onStart,
+}: {
+  pattern: PhonicsPattern;
+  /** The child already read this pattern's first sentences on /try. */
+  tried: boolean;
+  isStarting: boolean;
+  disabled: boolean;
+  onStart: () => void;
+}) => (
+  <NextUpCard
+    pastel={activityPastel(0)}
+    icon="BookOpen"
+    eyebrow={tried ? "Keep going from the try page" : "New here? Start with this one"}
+    title={tried ? pattern.displayName : pattern.sampleSentences[0]}
+    detail={`${tried ? "Words" : "A few easy words"} like ${pattern.words.slice(0, 3).join(", ")}, then short sentences. Or pick something else below.`}
+    buttonLabel={isStarting ? "Starting…" : tried ? "Keep reading" : "Start reading"}
+    disabled={disabled}
+    onClick={onStart}
+  />
+);
+
+// The one big card at the top of the dashboard: the next thing to read.
+const NextUpCard = ({
+  pastel,
+  icon,
+  eyebrow,
+  title,
+  detail,
+  buttonLabel,
+  disabled,
+  onClick,
+}: {
+  pastel: ReturnType<typeof activityPastel>;
+  icon: string;
+  eyebrow: string;
+  title: string;
+  detail: string;
+  buttonLabel: string;
+  disabled?: boolean;
+  onClick: () => void;
+}) => (
+  // Laid out by the card's own width, not the viewport's. On a tablet the
+  // sidebar leaves ~450px, and a viewport breakpoint put the button on top
+  // of the title.
+  <section
+    aria-labelledby="next-up-heading"
+    className="@container rounded-3xl p-5 shadow-sm ring-1 ring-inset ring-black/5 sm:p-8 dark:shadow-black/50 dark:inset-shadow-2xs dark:inset-shadow-white/10"
+    style={{ backgroundColor: pastel.background }}
+  >
+    <div className="flex flex-col gap-5 @xl:flex-row @xl:items-center @xl:gap-6">
+    <div className="flex min-w-0 flex-1 items-center gap-4 sm:gap-6">
+      <span
+        className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white/60 sm:size-20 dark:bg-white/10"
+        style={{ color: pastel.foreground }}
+      >
+        <DynamicIcon
+          name={icon}
+          className="size-7 sm:size-10"
+          fallback="BookOpen"
+        />
+      </span>
+
+      <div className="min-w-0">
+        <p className="text-sm font-medium text-foreground/70">{eyebrow}</p>
+        <h2
+          id="next-up-heading"
+          className="mt-1 text-xl leading-tight font-bold tracking-tight sm:text-3xl"
           style={{ color: pastel.foreground }}
         >
-          <DynamicIcon
-            name={session.activity.emoji_icon}
-            className="size-7 sm:size-10"
-            fallback="BookOpen"
-          />
-        </span>
-
-        <div className="min-w-0">
-          <p className="text-sm font-medium text-foreground/70">
-            Pick up where you left off
-          </p>
-          <h2
-            id="continue-heading"
-            className="mt-1 text-xl leading-tight font-bold tracking-tight sm:text-3xl"
-            style={{ color: pastel.foreground }}
-          >
-            {session.pattern_name ?? session.activity.title}
-          </h2>
-          <p className="mt-1 text-sm text-foreground/70">
-            {activityTypeLabel(session.activity.activity_type)} ·{" "}
-            {friendlyDate(session.created_at)}
-          </p>
-        </div>
+          {title}
+        </h2>
+        <p className="mt-1 text-sm text-foreground/70">{detail}</p>
       </div>
+    </div>
 
-      <Button
-        size="lg"
-        onClick={onContinue}
-        className="h-14 w-full shrink-0 rounded-xl px-8 text-base font-semibold @xl:w-auto active:scale-[0.98]"
-      >
-        Keep reading
-        <ArrowRight className="size-5" />
-      </Button>
-      </div>
-    </section>
-  );
-};
+    <Button
+      size="lg"
+      onClick={onClick}
+      disabled={disabled}
+      className="h-14 w-full shrink-0 rounded-xl px-8 text-base font-semibold @xl:w-auto active:scale-[0.98]"
+    >
+      {buttonLabel}
+      <ArrowRight className="size-5" />
+    </Button>
+    </div>
+  </section>
+);
 
 const RecentRow = ({
   session,

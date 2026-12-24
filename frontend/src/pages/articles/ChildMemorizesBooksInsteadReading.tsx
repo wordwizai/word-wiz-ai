@@ -394,7 +394,8 @@ const ChildMemorizesBooksInsteadReading = () => {
         type: "success",
         title: "Word Wiz AI for Breaking Memorization Habits",
         content:
-          "Word Wiz AI's phoneme-level feedback catches memorization and guessing that parents miss. The AI provides unlimited new sentences your child can't memorize, forcing real decoding practice. The platform is completely free. Visit wordwizai.com to get started.",
+          "Word Wiz AI's phoneme-level feedback catches memorization and guessing that parents miss. The AI provides unlimited new sentences your child can't memorize, forcing real decoding practice. The platform is completely free.",
+        showTryLink: true,
       },
     },
     {

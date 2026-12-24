@@ -410,7 +410,8 @@ const PhonicsActivitiesFiveYearOld = () => {
         type: "success",
         title: "Word Wiz AI for 5-Year-Olds",
         content:
-          "Word Wiz AI's pronunciation feedback helps 5-year-olds learn correct sound production from the start. The AI provides encouraging, specific feedback that builds confidence while teaching proper phoneme production. Use 10-15 minutes daily alongside hands-on activities, completely free. Visit wordwizai.com to get started.",
+          "Word Wiz AI's pronunciation feedback helps 5-year-olds learn correct sound production from the start. The AI provides encouraging, specific feedback that builds confidence while teaching proper phoneme production. Use 10-15 minutes daily alongside hands-on activities, completely free.",
+        showTryLink: true,
       },
     },
     {

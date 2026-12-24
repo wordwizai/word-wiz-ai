@@ -356,7 +356,8 @@ const ReadingPracticeKidsHateReading = () => {
         type: "success",
         title: "Word Wiz AI for Reading-Resistant Kids",
         content:
-          "Word Wiz AI removes parent-child conflict by providing neutral, encouraging feedback. The AI focuses practice on the sounds your child is working on, and small wins help rebuild confidence. Gamification and instant feedback make practice engaging for kids who hate traditional reading. The platform is completely free. Visit wordwizai.com to get started.",
+          "Word Wiz AI removes parent-child conflict by providing neutral, encouraging feedback. The AI focuses practice on the sounds your child is working on, and small wins help rebuild confidence. Gamification and instant feedback make practice engaging for kids who hate traditional reading. The platform is completely free.",
+        showTryLink: true,
       },
     },
     {

@@ -1,5 +1,10 @@
 import type { RefObject } from "react";
 
+// Shown when a session has no sentence of its own, which includes the first
+// sentence of free practice. That can be a child's first ever try, so every
+// word is one a beginner can sound out.
+export const FALLBACK_SENTENCE = "The cat sat on the mat.";
+
 // One sound inside a word, in reading order. The four names match the
 // word-level `type`: read right, read as a different sound, left out, or
 // added. `expected` is null for an added sound, `actual` for a left-out one.

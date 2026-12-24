@@ -551,16 +551,16 @@ const DecodableBooksVsLeveledReaders = () => {
       title: "Practice Decodable Reading with Feedback",
       description:
         "Word Wiz AI provides pronunciation feedback on decodable sentences, ensuring proper habits from the start",
-      buttonText: "Try Free",
-      buttonHref: "/signup",
+      buttonText: "Try it out loud",
+      buttonHref: "/try/at-family",
     },
     {
       afterSection: 26,
       title: "Build Strong Reading Skills",
       description:
         "Use Word Wiz AI alongside any books for consistent pronunciation practice and feedback",
-      buttonText: "Start Practicing",
-      buttonHref: "/signup",
+      buttonText: "Try it out loud",
+      buttonHref: "/try/at-family",
     },
   ];
 

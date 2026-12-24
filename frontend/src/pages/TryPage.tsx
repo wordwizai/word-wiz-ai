@@ -1,7 +1,9 @@
 import { useContext, useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, Navigate, useParams } from "react-router-dom";
+import { googleLogin } from "@/api";
 import { Mic, Volume2, ShieldCheck } from "@/components/icons";
+import { GoogleIcon } from "@/components/GoogleIcon";
 import PracticeStage from "@/components/practice/PracticeStage";
 import type { PronunciationAnalysis } from "@/components/practice/types";
 import { Button } from "@/components/ui/button";
@@ -11,6 +13,8 @@ import { AuthContext } from "@/contexts/AuthContext";
 import { getPatternBySlug, type PhonicsPattern } from "@/data/phonicsPatterns";
 import { useAudioRecorder } from "@/hooks/useAudioRecorder";
 import { useFeedbackAudio } from "@/hooks/useFeedbackAudio";
+import { rememberPostLoginRedirect } from "@/lib/postLoginRedirect";
+import { rememberTriedPattern, startPatternPath } from "@/lib/triedPattern";
 import { b64toBlob, type AudioAnalysisEvent } from "@/services/audioTransport";
 import { analyzeGuestAudio, GuestAnalysisError } from "@/services/guestAnalysis";
 import { getGuestId } from "@/services/guestId";
@@ -70,6 +74,8 @@ const TrySession = ({ pattern }: { pattern: PhonicsPattern }) => {
         setIsProcessing(false);
         setShowHighlightedWords(true);
         setAnalysisData(event.data);
+        // Only once a reading worked, so a new account carries on with it.
+        rememberTriedPattern(pattern.slug);
         break;
       case "feedback":
         setFeedback(event.data.text);
@@ -147,7 +153,12 @@ const TrySession = ({ pattern }: { pattern: PhonicsPattern }) => {
         <meta name="robots" content="noindex" />
       </Helmet>
       {ending ? (
-        <TryEnding ending={ending} pattern={pattern} onRestart={restart} />
+        <TryEnding
+          ending={ending}
+          pattern={pattern}
+          signedIn={!!token}
+          onRestart={restart}
+        />
       ) : !started ? (
         <TryIntro pattern={pattern} count={sentences.length} onStart={() => setStarted(true)} />
       ) : (
@@ -230,19 +241,10 @@ const TryIntro = ({
   </main>
 );
 
-const ENDING_COPY: Record<Ending, { heading: string; body: string }> = {
-  finished: {
-    heading: "Nice reading!",
-    body: "With a free account, Word Wiz writes each next sentence around the exact sounds your child missed and keeps track of how they're doing over time.",
-  },
-  limit: {
-    heading: "That's all the free tries for now",
-    body: "Make a free account to keep practicing. Word Wiz will pick up from the sounds your child is working on.",
-  },
-  unavailable: {
-    heading: "Trying without an account isn't available right now",
-    body: "You can still make a free account and start practicing right away.",
-  },
+const ENDING_HEADING: Record<Ending, string> = {
+  finished: "Nice reading!",
+  limit: "That's all the free tries for now",
+  unavailable: "Trying without an account isn't available right now",
 };
 
 // A parent who just watched it work is the best way to reach a teacher, and
@@ -257,60 +259,103 @@ const teacherShareHref = (pattern: PhonicsPattern) => {
   return `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 };
 
+// The full practice for the same pattern is what an account opens next
+// (pages/StartPattern.tsx), so the card describes exactly that. Readings here
+// aren't saved, so it never says the account picks up from the child's results.
 const TryEnding = ({
   ending,
   pattern,
+  signedIn,
   onRestart,
 }: {
   ending: Ending;
   pattern: PhonicsPattern;
+  signedIn: boolean;
   onRestart: () => void;
-}) => (
-  <main className="flex min-h-dvh items-center justify-center bg-background px-4 py-10">
-    <Card className="w-full max-w-lg rounded-3xl">
-      <CardContent className="space-y-6 p-6 text-center sm:p-8">
-        <img src={wordWizIcon} alt="" className="mx-auto size-14" />
-        <h1 className="text-2xl font-bold text-foreground">
-          {ENDING_COPY[ending].heading}
-        </h1>
-        <p className="text-muted-foreground">{ENDING_COPY[ending].body}</p>
-        <Button asChild size="lg" className="w-full rounded-2xl">
-          <Link
-            to="/signup"
-            onClick={() => trackSignupClick("try_page", "link", pattern.slug)}
-          >
-            Create a free account
-          </Link>
-        </Button>
-        {ending === "finished" && (
-          <a
-            href={teacherShareHref(pattern)}
-            onClick={() => trackTryEvent("try_share_click", pattern.slug, "try_ending")}
-            className="block text-sm font-semibold text-primary underline-offset-4 hover:underline"
-          >
-            Send this to your child's teacher
-          </a>
-        )}
-        <div className="flex flex-col gap-2 text-sm sm:flex-row sm:justify-center sm:gap-6">
-          {ending === "finished" && (
-            <button
-              type="button"
-              onClick={onRestart}
-              className="text-primary underline-offset-4 hover:underline"
-            >
-              Read these again
-            </button>
+}) => {
+  const continueAfterSignup = (method: "google" | "link") => {
+    rememberPostLoginRedirect(startPatternPath(pattern.slug));
+    trackSignupClick("try_page", method, pattern.slug);
+  };
+
+  return (
+    <main className="flex min-h-dvh items-center justify-center bg-background px-4 py-10">
+      <Card className="w-full max-w-lg rounded-3xl">
+        <CardContent className="space-y-6 p-6 text-center sm:p-8">
+          <img src={wordWizIcon} alt="" className="mx-auto size-14" />
+          <h1 className="text-2xl font-bold text-foreground">{ENDING_HEADING[ending]}</h1>
+
+          <div className="rounded-2xl bg-muted p-5">
+            <p className="text-sm text-muted-foreground">
+              Next up: the full {pattern.displayName} practice
+            </p>
+            <p className="mt-1 text-xl font-bold text-foreground">
+              {pattern.words.slice(0, 4).join(", ")}
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {pattern.words.length} words to read, then short sentences.
+            </p>
+          </div>
+
+          {signedIn ? (
+            <Button asChild size="lg" className="w-full rounded-2xl">
+              <Link to={startPatternPath(pattern.slug)}>Keep reading</Link>
+            </Button>
+          ) : (
+            <div className="space-y-3">
+              <p className="text-muted-foreground">
+                A free account opens it right away and saves your child's scores
+                from then on, so you can see which patterns need more practice.
+              </p>
+              <Button
+                size="lg"
+                className="w-full rounded-2xl"
+                onClick={() => {
+                  continueAfterSignup("google");
+                  googleLogin();
+                }}
+              >
+                <GoogleIcon className="size-5" />
+                Continue with Google
+              </Button>
+              <Button asChild variant="outline" size="lg" className="w-full rounded-2xl">
+                <Link to="/signup" onClick={() => continueAfterSignup("link")}>
+                  Sign up with email
+                </Link>
+              </Button>
+            </div>
           )}
-          <Link
-            to={`/practice-words/${pattern.slug}`}
-            className="text-primary underline-offset-4 hover:underline"
-          >
-            See the {pattern.displayName} word list
-          </Link>
-        </div>
-      </CardContent>
-    </Card>
-  </main>
-);
+
+          <div className="flex flex-col items-center gap-3 text-sm">
+            {ending === "finished" && (
+              <a
+                href={teacherShareHref(pattern)}
+                onClick={() => trackTryEvent("try_share_click", pattern.slug, "try_ending")}
+                className="font-semibold text-primary underline-offset-4 hover:underline"
+              >
+                Send this to your child's teacher
+              </a>
+            )}
+            {ending === "finished" && (
+              <button
+                type="button"
+                onClick={onRestart}
+                className="text-primary underline-offset-4 hover:underline"
+              >
+                Read these again
+              </button>
+            )}
+            <Link
+              to={`/practice-words/${pattern.slug}`}
+              className="text-muted-foreground underline-offset-4 hover:underline"
+            >
+              {signedIn ? "See the word list" : "Maybe later, just show me the word list"}
+            </Link>
+          </div>
+        </CardContent>
+      </Card>
+    </main>
+  );
+};
 
 export default TryPage;

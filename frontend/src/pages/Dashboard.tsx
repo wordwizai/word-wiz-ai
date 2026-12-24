@@ -11,7 +11,7 @@ import DynamicIcon from "@/components/DynamicIcon";
 import TeacherAssignments from "@/components/phonics/TeacherAssignments";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { getPatternBySlug } from "@/data/phonicsPatterns";
+import { getPatternBySlug, type PhonicsPattern } from "@/data/phonicsPatterns";
 import { useActivities, useStartActivity } from "@/hooks/useActivities";
 import { useMyAssignments, useStartPattern } from "@/hooks/usePhonics";
 import {
@@ -20,6 +20,7 @@ import {
   friendlyDate,
   pickDailyActivities,
 } from "@/lib/activities";
+import { getTriedPattern } from "@/lib/triedPattern";
 
 interface DashboardSession {
   id: number;
@@ -37,8 +38,9 @@ interface DashboardSession {
 
 const RECENT_LIMIT = 4;
 
-// Where a new reader starts: the same -at words /try opens with. The other
-// picks can open on a sentence far too hard for a first try.
+// Where a new reader starts if they haven't read anything on /try: the same
+// -at words /try opens with. The other picks can open on a sentence far too
+// hard for a first try.
 const FIRST_PATTERN_SLUG = "at-family";
 
 // Phonics sessions all share one activity, so they're told apart by pattern.
@@ -63,6 +65,8 @@ const Dashboard = () => {
   const [sessions, setSessions] = useState<DashboardSession[] | null>(null);
   const [sessionsFailed, setSessionsFailed] = useState(false);
   const [streak, setStreak] = useState(0);
+  const [triedPattern] = useState(() => getPatternBySlug(getTriedPattern() ?? ""));
+  const firstPattern = triedPattern ?? getPatternBySlug(FIRST_PATTERN_SLUG);
 
   useEffect(() => {
     if (!token) return;
@@ -143,11 +147,13 @@ const Dashboard = () => {
 
       {/* A failed fetch also leaves the list empty, and that reader may not
           be new. */}
-      {sessions?.length === 0 && !sessionsFailed && (
+      {sessions?.length === 0 && !sessionsFailed && firstPattern && (
         <StartHereCard
-          isStarting={startingSlug === FIRST_PATTERN_SLUG}
+          pattern={firstPattern}
+          tried={!!triedPattern}
+          isStarting={startingSlug === firstPattern.slug}
           disabled={startingId !== null || startingSlug !== null}
-          onStart={() => startPattern(FIRST_PATTERN_SLUG)}
+          onStart={() => startPattern(firstPattern.slug)}
         />
       )}
 
@@ -218,30 +224,30 @@ const ContinueCard = ({
 );
 
 const StartHereCard = ({
+  pattern,
+  tried,
   isStarting,
   disabled,
   onStart,
 }: {
+  pattern: PhonicsPattern;
+  /** The child already read this pattern's first sentences on /try. */
+  tried: boolean;
   isStarting: boolean;
   disabled: boolean;
   onStart: () => void;
-}) => {
-  const pattern = getPatternBySlug(FIRST_PATTERN_SLUG);
-  if (!pattern) return null;
-
-  return (
-    <NextUpCard
-      pastel={activityPastel(0)}
-      icon="BookOpen"
-      eyebrow="New here? Start with this one"
-      title={pattern.sampleSentences[0]}
-      detail={`A few easy words like ${pattern.words.slice(0, 3).join(", ")}, then short sentences. Or pick something else below.`}
-      buttonLabel={isStarting ? "Starting…" : "Start reading"}
-      disabled={disabled}
-      onClick={onStart}
-    />
-  );
-};
+}) => (
+  <NextUpCard
+    pastel={activityPastel(0)}
+    icon="BookOpen"
+    eyebrow={tried ? "Keep going from the try page" : "New here? Start with this one"}
+    title={tried ? pattern.displayName : pattern.sampleSentences[0]}
+    detail={`${tried ? "Words" : "A few easy words"} like ${pattern.words.slice(0, 3).join(", ")}, then short sentences. Or pick something else below.`}
+    buttonLabel={isStarting ? "Starting…" : tried ? "Keep reading" : "Start reading"}
+    disabled={disabled}
+    onClick={onStart}
+  />
+);
 
 // The one big card at the top of the dashboard: the next thing to read.
 const NextUpCard = ({

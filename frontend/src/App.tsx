@@ -20,6 +20,7 @@ const Settings = lazy(() => import("./pages/Settings.tsx"));
 const ClassesPage = lazy(() => import("./pages/ClassesPage.tsx"));
 const OAuthRedirect = lazy(() => import("./components/OAuthRedirect.tsx"));
 const PracticeRouter = lazy(() => import("./pages/PracticeRouter.tsx"));
+const StartPattern = lazy(() => import("./pages/StartPattern.tsx"));
 const PracticeDashboard = lazy(() => import("./pages/PracticeDashboard.tsx"));
 const PhonicsPathPage = lazy(() => import("./pages/PhonicsPathPage.tsx"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage.tsx"));
@@ -407,6 +408,14 @@ function App() {
                     <Route path="/dev/mascot" element={<MascotPreview />} />
                   )}
                   <Route path="/oauth-callback" element={<OAuthRedirect />} />
+                  <Route
+                    path="/practice/start/:slug"
+                    element={
+                      <ProtectedRoute>
+                        <StartPattern />
+                      </ProtectedRoute>
+                    }
+                  />
                   <Route
                     path="/practice/:sessionId"
                     element={

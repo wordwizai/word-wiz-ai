@@ -45,8 +45,8 @@ FRONT_END_FLAGS = (
 #: cannot see them, so replay compares them with the cache's recorded flags (run.check_cache).
 RECORDING_FLAGS = ("WWAI_ASR_FALLBACK", "WWAI_ASR_TYPED_ERRORS")
 
-#: WWAI_* variables that are not experiment flags. CLAUDE.md's backend deploy section has people
-#: export these (WWAI_KEY can hold the path to, or the text of, a private key), and flags are
+#: WWAI_* variables that are not experiment flags. scripts/deploy-backend.sh reads these
+#: from the environment (WWAI_KEY can hold the path to, or the text of, a private key), and flags are
 #: written into _cache_meta.json and the committed results files of a public repo.
 _NOT_FLAGS = ("WWAI_HOST", "WWAI_USER", "WWAI_KEY")
 

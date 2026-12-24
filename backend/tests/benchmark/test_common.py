@@ -150,7 +150,7 @@ class TestFlags(unittest.TestCase):
         self.assertFalse(set(common.RECORDING_FLAGS) & set(common.FRONT_END_FLAGS))
 
     def test_active_wwai_flags_skips_deploy_settings(self):
-        # CLAUDE.md's deploy section exports these. WWAI_KEY can hold a private key, and the flags
+        # scripts/deploy-backend.sh reads these. WWAI_KEY can hold a private key, and the flags
         # are written into _cache_meta.json and the committed results files of a public repo.
         env = {
             "WWAI_HOST": "203.0.113.7", "WWAI_USER": "ubuntu", "WWAI_KEY": "/home/me/key.pem",

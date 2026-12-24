@@ -555,16 +555,16 @@ const ChildPronounceWordsWrong = () => {
       title: "Get Pronunciation Feedback with Word Wiz AI",
       description:
         "Free speech recognition identifies specific pronunciation errors and provides encouraging, actionable feedback",
-      buttonText: "Try Free",
-      buttonHref: "/signup",
+      buttonText: "Try it out loud",
+      buttonHref: "/try/th-digraph",
     },
     {
       afterSection: 23,
       title: "Start Practicing Today",
       description:
         "Word Wiz AI makes pronunciation practice easy, consistent, and judgment-free",
-      buttonText: "Get Started",
-      buttonHref: "/signup",
+      buttonText: "Try it out loud",
+      buttonHref: "/try/th-digraph",
     },
   ];
 

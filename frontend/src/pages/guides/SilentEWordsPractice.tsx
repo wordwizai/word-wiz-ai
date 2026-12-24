@@ -379,7 +379,8 @@ const SilentEWordsPractice = () => {
         type: "success",
         title: "Word Wiz AI for Silent E Practice",
         content:
-          "Word Wiz AI's phoneme-level analysis is built to catch subtle errors in long vowel pronunciation that are easy to miss by ear. Children receive instant, encouraging feedback completely free. Visit wordwizai.com to get started.",
+          "Word Wiz AI's phoneme-level analysis is built to catch subtle errors in long vowel pronunciation that are easy to miss by ear. Children receive instant, encouraging feedback completely free.",
+        showTryLink: true,
       },
     },
     {

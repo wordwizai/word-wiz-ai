@@ -200,7 +200,8 @@ const TryIntro = ({
             <Mic className="mt-0.5 size-5 shrink-0 text-primary" />
             <span>
               Your child reads {count} short sentences out loud. Tap the mic to
-              start and tap it again when they're done.
+              start and tap it again when they're done. Pausing to sound out a
+              word is fine.
             </span>
           </li>
           <li className="flex gap-3">

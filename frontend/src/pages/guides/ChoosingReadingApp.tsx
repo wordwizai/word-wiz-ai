@@ -748,16 +748,16 @@ const ChoosingReadingApp = () => {
       title: "Try Speech Recognition for Free",
       description:
         "Word Wiz AI offers phoneme-level pronunciation feedback at no cost",
-      buttonText: "Start Free",
-      buttonHref: "/signup",
+      buttonText: "Try it out loud",
+      buttonHref: "/try/at-family",
     },
     {
       afterSection: 36,
       title: "The Smart Choice: Start Free",
       description:
         "Word Wiz AI gives you premium speech recognition technology without the premium price",
-      buttonText: "Get Started",
-      buttonHref: "/signup",
+      buttonText: "Try it out loud",
+      buttonHref: "/try/at-family",
     },
   ];
 

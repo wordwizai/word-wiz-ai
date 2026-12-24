@@ -11,11 +11,11 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Link } from "react-router-dom";
-import { Check, X, ArrowRight, Info } from "./icons";
+import { Check, X, ArrowRight, Info, Mic } from "./icons";
 import LandingPageNavbar from "@/components/LandingPageNavbar";
 import LandingPageFooter from "@/components/LandingPageFooter";
 import { DEFAULT_OG_IMAGE } from "@/components/SeoHead";
-import { trackSignupClick } from "@/utils/analytics";
+import { trackSignupClick, trackTryEvent } from "@/utils/analytics";
 
 interface ComparisonProduct {
   name: string;
@@ -498,14 +498,26 @@ const ComparisonPage: React.FC<ComparisonPageProps> = ({
                     </ul>
                   </div>
                   <Button className="w-full" size="lg" asChild>
-                    <Link 
-                      to="/signup"
-                      onClick={() => trackSignupClick('comparison_product_card', 'link', h1Title)}
+                    <Link
+                      to="/try"
+                      onClick={() =>
+                        trackTryEvent("try_link_click", "at-family", "comparison_product_card")
+                      }
                     >
-                      Sign Up Free
-                      <ArrowRight className="w-4 h-4 ml-2" />
+                      <Mic className="size-5" />
+                      Try it out loud
                     </Link>
                   </Button>
+                  <p className="mt-3 text-center text-sm text-muted-foreground">
+                    No account needed, or{" "}
+                    <Link
+                      to="/signup"
+                      onClick={() => trackSignupClick('comparison_product_card', 'link', h1Title)}
+                      className="font-semibold text-primary underline-offset-4 hover:underline"
+                    >
+                      sign up free
+                    </Link>
+                  </p>
                 </CardContent>
               </Card>
             </div>
@@ -585,24 +597,32 @@ const ComparisonPage: React.FC<ComparisonPageProps> = ({
                 Free Forever
               </Badge>
               <h2 className="text-2xl md:text-3xl font-bold mb-4 text-foreground">
-                Ready to Experience AI-Powered Reading Instruction?
+                Hear it work before you decide
               </h2>
               <p className="text-sm md:text-lg text-muted-foreground mb-6 max-w-2xl mx-auto leading-relaxed">
-                Join Word Wiz AI free today and discover the power of
-                phoneme-level pronunciation feedback for your child.
+                Your child reads three short sentences out loud, and Word Wiz AI
+                shows which sounds to work on. Nothing to install and no account
+                needed.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" asChild>
-                  <Link 
-                    to="/signup"
-                    onClick={() => trackSignupClick('comparison_final_cta', 'link', h1Title)}
+                  <Link
+                    to="/try"
+                    onClick={() =>
+                      trackTryEvent("try_link_click", "at-family", "comparison_final_cta")
+                    }
                   >
-                    Get Started Free
-                    <ArrowRight className="w-4 h-4 ml-2" />
+                    <Mic className="size-5" />
+                    Try it out loud
                   </Link>
                 </Button>
                 <Button size="lg" variant="outline" asChild>
-                  <Link to="/about">Learn More</Link>
+                  <Link
+                    to="/signup"
+                    onClick={() => trackSignupClick('comparison_final_cta', 'link', h1Title)}
+                  >
+                    Create a free account
+                  </Link>
                 </Button>
               </div>
             </CardContent>

@@ -358,7 +358,8 @@ const VowelDigraphsActivities = () => {
         type: "success",
         title: "Word Wiz AI for Vowel Digraph Practice",
         content:
-          "Word Wiz AI's AI-powered pronunciation analysis is built to catch subtle vowel digraph errors that are easy to miss by ear. First graders receive instant, encouraging feedback at no cost while they practice these complex patterns. Visit wordwizai.com to get started.",
+          "Word Wiz AI's AI-powered pronunciation analysis is built to catch subtle vowel digraph errors that are easy to miss by ear. First graders receive instant, encouraging feedback at no cost while they practice these complex patterns.",
+        showTryLink: true,
       },
     },
     {

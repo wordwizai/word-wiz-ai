@@ -375,7 +375,8 @@ const ChildConfusesBDLetters = () => {
         type: "success",
         title: "Word Wiz AI for Letter Confusion",
         content:
-          "Word Wiz AI's pronunciation analysis catches b/d confusion errors in real-time, providing immediate corrective feedback. The AI generates unlimited practice sentences with b and d words at no cost, making practice engaging and effective. Visit wordwizai.com to get started.",
+          "Word Wiz AI's pronunciation analysis catches b/d confusion errors in real-time, providing immediate corrective feedback. The AI generates unlimited practice sentences with b and d words at no cost, making practice engaging and effective.",
+        showTryLink: true,
       },
     },
     {

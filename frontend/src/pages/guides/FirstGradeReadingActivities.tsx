@@ -430,7 +430,8 @@ const FirstGradeReadingActivities = () => {
         type: "success",
         title: "Word Wiz AI for First Grade Practice",
         content:
-          "Word Wiz AI's phoneme-level pronunciation feedback helps first graders develop accurate decoding skills. The AI provides encouraging feedback that builds confidence while catching errors parents miss. The phonics path moves your child on once they master each pattern, all completely free. Visit wordwizai.com to get started.",
+          "Word Wiz AI's phoneme-level pronunciation feedback helps first graders develop accurate decoding skills. The AI provides encouraging feedback that builds confidence while catching errors parents miss. The phonics path moves your child on once they master each pattern, all completely free.",
+        showTryLink: true,
       },
     },
     {

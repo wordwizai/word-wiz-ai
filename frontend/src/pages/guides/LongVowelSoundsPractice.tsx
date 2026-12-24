@@ -412,7 +412,8 @@ const LongVowelSoundsPractice = () => {
         type: "success",
         title: "Word Wiz AI for Long Vowel Practice",
         content:
-          "Word Wiz AI's phoneme-level pronunciation analysis provides instant feedback on long vowel pronunciation that traditional apps and even parents can't offer. The platform is completely free and helps first graders master long vowel sounds faster with AI-powered practice. Visit wordwizai.com to get started.",
+          "Word Wiz AI's phoneme-level pronunciation analysis provides instant feedback on long vowel pronunciation that traditional apps and even parents can't offer. The platform is completely free and helps first graders master long vowel sounds faster with AI-powered practice.",
+        showTryLink: true,
       },
     },
     {

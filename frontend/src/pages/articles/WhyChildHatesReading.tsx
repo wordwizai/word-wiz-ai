@@ -673,16 +673,16 @@ const WhyChildHatesReading = () => {
       title: "Build Reading Confidence with Word Wiz AI",
       description:
         "Private pronunciation practice with instant AI feedback, no judgment, just improvement",
-      buttonText: "Try Free",
-      buttonHref: "/signup",
+      buttonText: "Try it out loud",
+      buttonHref: "/try/at-family",
     },
     {
       afterSection: 31,
       title: "Practice Makes Progress",
       description:
         "Use Word Wiz AI's speech recognition to practice reading aloud in a safe, encouraging environment",
-      buttonText: "Start Practicing",
-      buttonHref: "/signup",
+      buttonText: "Try it out loud",
+      buttonHref: "/try/at-family",
     },
   ];
 

@@ -65,6 +65,8 @@ interface CalloutBox {
   type: "info" | "tip" | "warning" | "success";
   title?: string;
   content: string;
+  // Ends the box with a link to the try page for this article's pattern.
+  showTryLink?: boolean;
 }
 
 interface ArticleImage {
@@ -295,9 +297,13 @@ const TableOfContents: React.FC<{ sections: ArticleSection[] }> = ({
   );
 };
 
-const CalloutBoxComponent: React.FC<{ callout: CalloutBox }> = ({
-  callout,
-}) => {
+const CalloutBoxComponent: React.FC<{
+  callout: CalloutBox;
+  canonicalUrl: string;
+}> = ({ callout, canonicalUrl }) => {
+  const tryPattern = callout.showTryLink
+    ? getPracticeLinksForArticle(new URL(canonicalUrl).pathname)[0]
+    : undefined;
   const icons = {
     info: <InfoIcon className="w-5 h-5" />,
     tip: <Lightbulb className="w-5 h-5" />,
@@ -321,6 +327,18 @@ const CalloutBoxComponent: React.FC<{ callout: CalloutBox }> = ({
             <h4 className="font-semibold mb-1">{callout.title}</h4>
           )}
           <p className="text-sm">{callout.content}</p>
+          {tryPattern && (
+            <Link
+              to={`/try/${tryPattern.slug}`}
+              onClick={() =>
+                trackTryEvent("try_link_click", tryPattern.slug, "article_callout")
+              }
+              className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-semibold underline underline-offset-4"
+            >
+              Have your child read three sentences out loud, no account needed
+              <ArrowRight className="size-4 flex-shrink-0" />
+            </Link>
+          )}
         </div>
       </div>
     </div>
@@ -358,6 +376,12 @@ const InlineCTAComponent: React.FC<{ cta: InlineCTA; context?: string }> = ({ ct
               onClick={() => {
                 if (cta.buttonHref.includes('/signup')) {
                   trackSignupClick('inline_cta', 'link', context);
+                } else if (cta.buttonHref.startsWith("/try/")) {
+                  trackTryEvent(
+                    "try_link_click",
+                    cta.buttonHref.slice("/try/".length),
+                    "article_inline_cta"
+                  );
                 }
               }}
             >
@@ -695,7 +719,10 @@ const ArticlePageTemplate: React.FC<ArticlePageProps> = ({
       case "callout":
         return (
           <React.Fragment key={idx}>
-            <CalloutBoxComponent callout={section.content as CalloutBox} />
+            <CalloutBoxComponent
+              callout={section.content as CalloutBox}
+              canonicalUrl={canonicalUrl}
+            />
             {ctaAfterSection && <InlineCTAComponent cta={ctaAfterSection} context={headline} />}
           </React.Fragment>
         );

@@ -738,16 +738,16 @@ const PhonemeAwarenessGuide = () => {
       title: "Check Phoneme Pronunciation",
       description:
         "Word Wiz AI assesses if your child produces individual phonemes correctly, critical for phoneme awareness",
-      buttonText: "Try Free",
-      buttonHref: "/signup",
+      buttonText: "Try it out loud",
+      buttonHref: "/try/at-family",
     },
     {
       afterSection: 31,
       title: "Practice with Feedback",
       description:
         "Use Word Wiz AI to ensure proper pronunciation while building phoneme awareness",
-      buttonText: "Start Practicing",
-      buttonHref: "/signup",
+      buttonText: "Try it out loud",
+      buttonHref: "/try/at-family",
     },
   ];
 

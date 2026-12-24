@@ -656,16 +656,16 @@ const IsTeacherTeachingPhonics = () => {
       title: "Assess Your Child's Pronunciation",
       description:
         "Word Wiz AI gives sound-by-sound pronunciation feedback, helping you see which sounds need work",
-      buttonText: "Try Free",
-      buttonHref: "/signup",
+      buttonText: "Try it out loud",
+      buttonHref: "/try/at-family",
     },
     {
       afterSection: 26,
       title: "Supplement with Daily Practice",
       description:
         "While advocating at school, use Word Wiz AI for consistent home phonics support",
-      buttonText: "Start Practicing",
-      buttonHref: "/signup",
+      buttonText: "Try it out loud",
+      buttonHref: "/try/at-family",
     },
   ];
 

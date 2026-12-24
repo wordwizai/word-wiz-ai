@@ -572,8 +572,13 @@ async function prerender() {
           '<div id="root" data-prerendered="true"'
         );
 
-        // Readable text, used to build llms-full.txt.
+        // Readable text, used to build llms-full.txt and to date the sitemap.
+        // Shared promo cards opt out with data-sitemap-ignore. The HTML above
+        // is already captured, so removing them here doesn't affect the page.
         const text = await page.evaluate(() => {
+          document
+            .querySelectorAll("[data-sitemap-ignore]")
+            .forEach((el) => el.remove());
           const scope =
             document.querySelector("article") ||
             document.querySelector("main") ||
